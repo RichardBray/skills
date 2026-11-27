@@ -20,6 +20,6 @@
 
 | Video | Hook | Intro | Result |
 |---|---|---|---|
-| Creatine chews (supplement claim check) | Apparently your creatine gummies might be too weak to do anything. Here's how Claude can check this in five steps. | 3D gummy bear fails a 50 kg lift (Nano Banana still + Seedance 2.5 via `maya-short/scripts/gen.py`), hook text over the dark top, whip-blur into Setup | |
+| Creatine chews (supplement claim check), exported 2026-11-27 (30.9 s, `jobs-hunt-v6.beproj` 371 to 401.9 s, `creatine-gummies-too-weak-check-with-claude.mp4`) | Apparently your creatine gummies might be too weak to do anything. Here's how Claude can check this in five steps. | 3D gummy bear fails a 50 kg lift (Nano Banana still + Seedance 2.5 via `maya-short/scripts/gen.py`), hook text over the dark top, whip-blur into Setup. The hook is one baked clip (`creatine/intro/hook-v1.mp4`, ffmpeg `xfade=hblur` into the Setup base) so the text and sticker blur with the bear | |
 
 Fill in Result (views, average view duration) once a video has been up a week.
