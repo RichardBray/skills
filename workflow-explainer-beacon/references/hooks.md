@@ -21,5 +21,6 @@
 | Video | Hook | Intro | Result |
 |---|---|---|---|
 | Creatine chews (supplement claim check), exported 2026-11-27 (30.9 s, `jobs-hunt-v6.beproj` 371 to 401.9 s, `creatine-gummies-too-weak-check-with-claude.mp4`) | Apparently your creatine gummies might be too weak to do anything. Here's how Claude can check this in five steps. | 3D gummy bear fails a 50 kg lift (Nano Banana still + Seedance 2.5 via `maya-short/scripts/gen.py`), hook text over the dark top, whip-blur into Setup. The hook is one baked clip (`creatine/intro/hook-v1.mp4`, ffmpeg `xfade=hblur` into the Setup base) so the text and sticker blur with the bear | |
+| Startup offer runway check (Linear), exported 2026-11-27 (28.1 s, `jobs-hunt-v6.beproj` 412 to 440.05 s, `startup-money-left-runway-check-with-claude.mp4`) | Most people never check if a startup has money left before they take the job. Claude does it in five steps. | 3D piggy bank in a grey hoodie on a night-office desk (Nano Banana still `runway/intro/pig-b.jpg` + Seedance 2.5 take C) flips over, shakes, one coin pops out, embarrassed look to camera; hook text "Does your startup have money left?" over the dark top, whip-blur into Setup. Take D was dropped: its coin flew upward | |
 
 Fill in Result (views, average view duration) once a video has been up a week.
