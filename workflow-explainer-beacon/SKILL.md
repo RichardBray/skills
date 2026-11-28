@@ -35,6 +35,8 @@ Referral specialist vetting notes: the skill's Florida licence step uses DBPR (m
 
 NYC building ownership notes: ACRIS (`acris_documents`) returned provider 502 on every try on 2026-11-28 (not charged) and OpenSanctions rate-limits (429, wait 2 minutes). DOB permit filings carry the owner's business name and sometimes a "C/O" management company, a usable "who runs it" fact when ACRIS is down. Screen several addresses: skip private-person owners and any building with an active DOB violation or stop-work order.
 
+Smart money convergence notes: SEC `holdings_13f` takes `cik` + `report_date` (Berkshire CIK 1067983); diff the two quarters by CUSIP and sum share classes. Fiscal.ai returns 503 by `cusip` (licensed identifier; not charged) but works by `ticker` + `exchange`, 15 credits a call. For Lennar every open-market insider purchase was Berkshire itself (a 10% owner): filter out the fund before counting insider buying. Benzinga analyst ratings need a paid plan; drop that step.
+
 Researched but not built (owner said no): fantasy football start or sit, in ChatGPT (`jobs-hunt/fantasy/`, Week 11 data, stale after 22 Nov 2026).
 
 Sports card buy-low notes: PSA's public football price guide stops at 2021 (and only some 2021 sets list rookies), so pick a 2020 or 2021 rookie. Check several players' ESPN seasons first; the cheap cards marked "down" usually belong to declining players. The buy-low case is a player whose stats jumped while his base rookie card has no change marker; a peer whose cards are already marked up makes a good "hold". Every 2021 sealed box at Steel City was sold out. Each call costs 5 credits. On screen say "guide value", not "sells for", and add "Not financial advice".
