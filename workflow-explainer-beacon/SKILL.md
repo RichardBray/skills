@@ -4,7 +4,7 @@ scope: org:firecrawl
 default_scope: org:firecrawl
 metadata:
   version: "0.1.0"
-description: Make a 1080 x 1920 "do X with Claude in 5 steps" video in Beacon that runs one Firecrawl Alexandria workflow skill on real data - paper-and-ink cards, question-mark step tabs, Fish voice, pixel-art guide, SFX, jingle. Use for a new workflow video, a script, voice, SFX or character change, or a re-export. For the five-plugin roundup series use plugin-roundup-beacon.
+description: Make a 1080 x 1920 "do X with Claude in 5 steps" video in Beacon that runs one Firecrawl Alexandria workflow skill on real data - a 3D-character intro clip made on Higgsfield under the hook, then paper-and-ink cards, question-mark step tabs, Fish voice, SFX, jingle. Use for a new workflow video (the explainer series in ~/fc/videos/jobs-hunt), new video ideas from Alexandria skills, a script, voice, SFX or character change, or a re-export. For the five-plugin roundup series use plugin-roundup-beacon.
 ---
 
 # workflow-explainer-beacon
@@ -43,9 +43,9 @@ Sports card buy-low notes: PSA's public football price guide stops at 2021 (and 
 
 Ideas: Alexandria has about 250 skills (`ls /library/skills/firecrawl`, descriptions in `/library/skills/INDEX`), mostly for businesses. The consumer and side-hustle ones that fit this format: used car, offer salary benchmark, startup offer runway check, interview prep pack, campsite booking, fantasy football start or sit, sports card buy-low screen, Turo host fleet pick, and for online sellers winning funnel teardown and hook swipe file. There is no dropshipping or consumer coupon skill; the owner wants existing skills only, not new team skills.
 
-Series in progress (Nov 2026): eight new videos testing new hooks and eye-catching intros (an AI 3D-character clip for the creatine one); plan and status in `~/fc/videos/jobs-hunt/explainer-series-plan.md`, hook research and the hooks log in `references/hooks.md`.
+**Making a new video now: follow `references/3d-intro-pipeline.md`.** It is the step-by-step runbook (owner's rules, Higgsfield stills and one Seedance clip, data run, script approval, voice, layers, hook bake, music, one-call Beacon placement, export, log) with ready scripts in `example/` (`tools/fish-lines.sh`, `intro/bake-hook.sh`, `tools/preview.py`, `tools/hmcp.py`, `beacon/place-data.py` + `beacon/place.js`, `gen/build-3d.mjs`). Series status, the round-2 list (#9 to #14) and every video's timeline range and music are in `~/fc/videos/jobs-hunt/explainer-series-plan.md`; the hooks log is `references/hooks.md`. The sections below are the older detail (look, SFX ids, Beacon notes) that the runbook builds on.
 
-Start a new video from the newest folder's `gen/build.mjs` (`example/gen/build-car.mjs` is the latest copy): it has the prompt highlight, the tab cell and the DY offsets the older `example/gen/build.mjs` lacks.
+Start a new video's layers from `example/gen/build-3d.mjs` (the solar video: dark hook text layers for the baked intro, Claude prompt card, marker wipes); `example/gen/build-car.mjs` is the older pixel-character version.
 
 ## What you need
 
@@ -88,7 +88,7 @@ Rules: **mention Firecrawl Alexandria from step 1 on screen, never in the hook.*
 
 ## Voice
 
-- **Voice is being re-chosen (Nov 2026).** A reviewer found Friendly Young Female and the music distracting and preferred "the voice we used before". The owner moved the first three videos (jobs, creators, car) to **Explainer** (`3e8a237e7b5d4eaab50bd9e05053d70e`, model `drama-3`, same tag) and sent the reviewer a shortlist page: https://claude.ai/artifact/1DTYYNi8mqbg76pVEGdeC6 (12 voices, all reading the same top-3 line; files in `jobs-hunt/voice-picker/`). Use the voice they pick; until then ask which voice before recording.
+- **Voice: Explainer** (`3e8a237e7b5d4eaab50bd9e05053d70e`, model `drama-3`, tag `[casual, upbeat, conversational]`), used for every video since Nov 2026. Record through the REST API with `example/tools/fish-lines.sh` (key from `fish -l -c 'echo $FISH_AUDIO_API_KEY'`). The reviewer's 12-voice shortlist (https://claude.ai/artifact/1DTYYNi8mqbg76pVEGdeC6) never came back with a different pick.
 - Voice history, so you don't re-suggest a rejected one: Slax (`c5f56a6c…`) was the first try and was called "horrible". Explainer was next. Friendly Young Female (`1b1286fcf2f44d8ba1405e0b71abca22`, tag `[casual, natural, like talking to a friend]`) voiced the next nine videos. Sarah (`933563129e564b19a115bedd57b7406a`) is the plugin-roundup voice. Energetic Crowd and Slax were removed from the shortlist.
 - Past sessions are searchable: `grep -rhoE 'voice_id\\?":\s*\\?"[0-9a-f]{32}' ~/.claude-work/projects` counts every Fish voice used, and the session `.jsonl` files hold the exact `text_to_speech` texts (for re-voicing a video word for word).
 - To re-voice a finished video: regenerate every line with the same text and tag, trim the tails, check each take fits the gap before the next line (speed up with `atempo` only if it overruns, at most about 8%), import, then remove the old voice clips and add the new ones at the same starts in one `script`.
