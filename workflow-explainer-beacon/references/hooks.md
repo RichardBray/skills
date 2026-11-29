@@ -16,6 +16,24 @@
 
 "Apparently ChatGPT knows me" trend jokes stayed under 20K. The owner dislikes the "craziest use case" opener for these videos.
 
+## Outlier research round 2 (vidIQ, 2026-11-29)
+
+Seven vidIQ outlier searches (Instagram + TikTok `hook` and `format` embeddings, posts since Aug 2026, plus YouTube Shorts; 5 credits each). Searched outside AI on purpose (personal finance, consumer protection, shopping, housing), since our videos are consumer checks. "x" = views over the creator's median.
+
+| Hook family | Examples seen | Our version |
+|---|---|---|
+| **"<Them> hopes you never learn this"** (a villain who profits from you not checking) | "YOUR BANK HOPES YOU NEVER LEARN THIS" 3.8M (1048x) and 1.1M (5082x), faceless text over b-roll; "your dentist never wants you to find out" 797K; "Cruise lines are NOT gonna be happy" 1.4M (1274x) | "Solar salesmen hope you never do this math." Keep the villain generic (a role, never a named company) |
+| **"Do NOT <buy/sign> until you watch this" / "STOP, don't spend $X"** | "STOP do not spend $10000 on a new mattress" 2.6M (854x); "do NOT book a cruise (until you watch this)" 1.4M; "Do NOT bring these home" 716K (1864x); "NEVER tell the dealer these 3 things" 879K (1863x) | "Do NOT sign a solar contract until you watch this." |
+| **Brand/place WARNING call-out** (names who should watch) | "HOME DEPOT WARNING" 1.6M (1528x) and 142K (263x); "Do you live in one of these 13 states?" 579K (467x); "If you have a guy in your family who shops at Home Depot, send this to them" | "Moving out of Texas? Mover WARNING." / "Live in Phoenix? Read this before you go solar." |
+| **"I tracked / I checked who..."** (first-person investigation) | "I Tracked Who's Buying and Emptying LA's Cheapest Apartments" 1.2M (3162x) | "I tracked who really owns my apartment building." / "I checked my bank's report card." |
+| **"Find out X for FREE in these steps"** (exactly our format) | "Follow these steps to find out if you have any evictions on your record FOR FREE!" 158K (163x) | "Find out if your surgeon was ever disciplined, for free." |
+| **Rules just changed / news peg** | "Banks Changed The Rules. Check Your Accounts." 61K (5x, 184K-follower acct); "Walmart updated their privacy policy... shocking" 1.1M (43x); "your ChatGPT chats aren't private" 1.4M (198x) | "The solar tax credit just ended. Check your quote again." (25D ended after 2025) |
+| **"Are you overpaying?"** + a list | "Are you overpaying? (The best times to buy each)" 2.7M (44x) | "Are you overpaying for your next car?" |
+| **Big number contrast** | "This video would normally cost $20,000" 1.4M; "My $152 AI stack does $50,000 of work" 407K (255x); "$70B waiting" 1.3M | "$21,000 quote. Here's what it really pays back." |
+| **Reluctant convert / contrarian AI** | "I didn't think I needed AI in my business" 4.6M (245x); "You should never trust AI" 77K (69x) | "I didn't think I needed AI to pick a surgeon." |
+
+Format notes: most winners show proof on screen within 3 s (split screen with the evidence, a list, a document); faceless text-over-b-roll with music only can still hit millions when the text line is strong; comment-a-keyword CTAs ("Comment BOSS") are everywhere in finance. Several finance outliers are scammy (credit-repair "delete anything" claims): borrow the hook shape, not the overclaim, and never name a real company as the villain.
+
 ## Hooks used
 
 | Video | Hook | Intro | Result |
