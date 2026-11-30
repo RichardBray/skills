@@ -39,6 +39,8 @@ Pick a pattern that has done well, write it for the video's audience, and keep i
 | ChatGPT deals | Never pay full price again. ChatGPT finds the deal with these 5 apps. | receipt | |
 | Claude travel | Travel sites are going to hate this. Claude can now plan your whole trip with these 5 connectors. | clip (tilt-shift miniature airport) | |
 | Claude Code | Just started using Claude Code? These are the only 5 plugins you need. | terminal | |
+| ChatGPT investing | Wall Street pays thirty grand a year for this. ChatGPT gets you close with these 5 apps. | clip (Pixar investor riding a chart line) | |
+| ChatGPT students | Most students don't know ChatGPT can do this. With these 5 apps. | clip (claymation raccoon waking on textbooks) | |
 
 Fill in Result (views, average view duration) once a video has been up a week, and lean toward what wins.
 
