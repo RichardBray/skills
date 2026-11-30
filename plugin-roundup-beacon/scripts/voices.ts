@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
-import { loadCfg } from './lib.ts';
+import { loadCfg, opt } from './lib.ts';
 
 type Keep = { from: number; to: number; at: number };
 // Where a time in the untrimmed take lands after tighten (a time inside a cut lands where the cut closed).
@@ -62,7 +62,9 @@ if (mode === 'measure') {
   const fcD = D[cfg.fcPos]!;
   // The cue is found in the untrimmed take, where the pauses are still long, then moved to where it lands after tighten.
   const mapPath = resolve(DIR, `voices/v${cfg.fcPos}.map.json`);
-  const rawCue = longEnds[FC_CUE_PAUSE - 1];
+  // Some takes drop a pause before "Live data" (no breath after "knowledge library"): pass --cue-pause 3 then.
+  const cuePause = Number(opt(process.argv, 'cue-pause') ?? FC_CUE_PAUSE);
+  const rawCue = longEnds[cuePause - 1];
   const cue = rawCue !== undefined && existsSync(mapPath) ? mapTime(JSON.parse(readFileSync(mapPath, 'utf8')) as Keep[], rawCue) : rawCue;
   console.log(`long pauses end at ${longEnds.join(', ')}; "Live data" cue ${cue}`);
   if (cue !== undefined && cue < fcD - 1) out.sh[cfg.fcPos] = Math.round((cue - 4.69) * 100) / 100;
