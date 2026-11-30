@@ -6,8 +6,8 @@ The first sentence decides whether people keep watching. Test a new one per cust
 
 Use the Firecrawl CLI and Alexandria (about 10 requests a minute, so run them one after another and retry on a rate limit):
 
-1. `firecrawl scrape youtube-com/videos/search_videos --options '{"query":"<topic> plugins","type":"shorts"}' -o <file>`: Shorts on the topic with view counts. Search a few angles (the harness, the audience, "MCP", "connectors", "apps").
-2. `firecrawl scrape youtube-com/video_transcript --options '{"videoId":"<id>"}' -o <file>` for the top ten by views: the first sentence of each transcript is its hook.
+1. `npx firecrawl-cli@alexandria scrape --alexandria youtube-com/videos/search_videos --options '{"query":"<topic> plugins","type":"shorts"}' --json > <file>`: Shorts on the topic with view counts. Search a few angles (the harness, the audience, "MCP", "connectors", "apps").
+2. `npx firecrawl-cli@alexandria scrape --alexandria youtube-com/videos/video_transcript --options '{"video_id":"<id>"}' --json > <file>` for the top ten by views: the first sentence of each transcript is its hook.
 3. TikTok search (`scrapecreators tiktok/search-videos`) shows what's popular but returns no transcripts.
 
 Pick a pattern that has done well, write it for the video's audience, and keep it under about 5 s spoken.
@@ -20,6 +20,12 @@ Pick a pattern that has done well, write it for the video's audience, and keep i
 | "<Harness> can now <job>" | several top Claude Shorts open this way | |
 | "Most people don't realize..." | "Most people don't realize that there's over 60,000 Claude skills. I tested over 100..." | |
 | "Don't use <harness> without these" (our control) | | 81K, the weakest |
+| Enemy exposé | "Airlines are going to hate me for exposing this secret." (cheap flights with ChatGPT) | 2.5M |
+| Secret / nobody tells you | "ChatGPT secret codes for students" | 4.3M |
+| Stakes / challenge | "I gave this AI $5000 to invest..." | 4.1M |
+| Leaked setup | "This Anthropic Hackathon winner just released his entire Claude Code setup for free." | 2.5M |
+| Contrarian | "I'm officially done with ChatGPT." | 2M |
+| Day one / beginner | "If you are just stepping into Claude Code, here are the five plugins you actually need from day one." | 142K |
 
 ## Hooks used
 
