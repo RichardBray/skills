@@ -11,9 +11,11 @@ export type Intro = { icon: string; accent: string; soft: string; ink: string; p
 //   the remaining lines rise in, five tiles drop and the bar sweeps in.
 // ledger: a crowd of dots on lines 1-2, most fading and a few lighting up; lines 3-4 with the logo over a ledger card
 //   whose rows count up and whose revenue line draws on `mark`; then as desk.
+// receipt: lines 1-3 slam in as a receipt prints at full price and `mark`'s line is struck through; lines 4-5 with the logo
+//   while every price is struck, the deal prices pop in, the total counts down and a SAVED stamp lands; then as desk.
 // All end on the regular "?" slot row. The harness logo (cfg.hookLogo) sits before the first shown harness name.
 export type Hook = {
-  style: "burst" | "desk" | "ledger";
+  style: "burst" | "desk" | "ledger" | "receipt";
   lines: string[];
   bar: string;
   mark: string;
@@ -27,6 +29,8 @@ export type Hook = {
   stamp?: string;
   // ledger: the card's title, period and rows of [label, amount, prefix such as "+$"]; a negative amount shows red.
   ledger?: { title: string; period: string; rows: Array<[string, number, string]> };
+  // receipt: the store line, a date line and rows of [item, full price, deal price] in whole dollars; `stamp` defaults to "SAVED $<difference>".
+  receipt?: { store: string; date: string; rows: Array<[string, number, number]> };
 };
 
 export type Tool ={ chip: string; prompt: string; win: string };
