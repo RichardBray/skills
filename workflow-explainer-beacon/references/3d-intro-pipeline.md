@@ -36,6 +36,7 @@ The current way to make a workflow video: a 3D-character intro clip under the ho
 - zsh reads `$ay:s` in an ffmpeg string as a modifier: write positions literally or use `${ay}`.
 - `xfade` needs both inputs at a constant rate: add `fps=30,settb=1/30` to each.
 - Alexandria: Florida doctors are licensed by FL DOH, not DBPR (scrape the DOH `PractitionerProfilePrintFriendly` page); ACRIS deeds and OpenSanctions can be down or rate-limited (failed calls aren't charged); Fiscal.ai works by `ticker`+`exchange`, not `cusip`; Benzinga needs a paid plan.
+- Real people (famous-person intros): Nano Banana Pro draws a named Pixar caricature fine, but Seedance 2.5 refuses the likeness (`nsfw`, refunded). Use `magi_2` instead: `--start-image <still> --duration 6 --aspect_ratio 9:16 --generate_audio false`, 15 credits, 1080p 25 fps. Keep it a caricature, no logos, no words put in their mouth.
 - Fish key: `fish -l -c 'echo $FISH_AUDIO_API_KEY'` (the zsh copy is stale). Epidemic and Firecrawl keys are in the env.
 
 ## Finding new video ideas
