@@ -1,0 +1,138 @@
+<style>
+#bg{position:absolute;inset:0;background:#f9f9f9}
+#scene{position:absolute;inset:0}
+#A,#B,#C{position:absolute;inset:0;--k:1}
+.ln{position:absolute;left:136px;display:flex;align-items:center;gap:calc(26px*var(--k))}
+.wd{display:inline-block;font-family:"Suisse Intl","Helvetica Neue",sans-serif;font-weight:500;font-size:calc(108px*var(--k));letter-spacing:calc(-4px*var(--k));line-height:1;color:#262626;white-space:nowrap}
+.logo{width:calc(92px*var(--k));height:calc(92px*var(--k));display:block;flex:none}
+#term{position:absolute;left:120px;width:840px;background:#1a1a1a;border-radius:28px;overflow:hidden;transform-origin:50% 0}
+#tb{height:64px;background:#2a2a2a;display:flex;align-items:center;gap:12px;padding:0 26px;font-family:Menlo,"SF Mono",monospace;font-size:24px;color:#8a8a8a}
+#tb i{width:18px;height:18px;border-radius:9px;display:block}
+#tb span{margin-left:auto;margin-right:auto;transform:translateX(-30px)}
+#body{position:relative;padding:22px 34px 0;overflow:hidden}
+#rows{position:relative}
+.row{display:flex;align-items:center;height:56px;font-family:Menlo,"SF Mono",monospace;font-size:29px;color:#d4d4d4;white-space:nowrap;overflow:hidden}
+.row .pr{color:#8a8a8a;margin-right:16px}
+.row .cmd{color:#8a8a8a;margin-right:14px}
+.row .nm{position:relative}
+.row .rd{display:inline-block;height:30px;border-radius:7px;vertical-align:middle}
+.row .ok{margin-left:auto;color:#4ade80;opacity:0}
+.row.keep .ok{font-weight:700}
+.cur{display:inline-block;width:16px;height:32px;background:#d4d4d4;margin-left:6px;vertical-align:middle}
+#bar{position:absolute;left:120px;height:152px;border-radius:28px;transform-origin:0 50%}
+#tiles{position:absolute;inset:0}
+.t{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:30px;display:flex;align-items:center;justify-content:center;font-size:58px}
+.q{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:30px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Suisse Intl","Helvetica Neue",sans-serif;font-weight:500;font-size:74px}
+#slots{position:absolute;left:120px;top:160px;width:840px;height:80px;border:3px solid #e5e5e5;background:#fff;border-radius:24px;box-sizing:border-box;opacity:0}
+</style>
+<div id=bg></div>
+<div id=scene>
+  <div id=slots></div>
+  <div id=A></div>
+  <div id=B></div>
+  <div id=term><div id=tb><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span></span></div><div id=body><div id=rows></div></div></div>
+  <div id=C><div id=bar></div></div>
+  <div id=tiles></div>
+</div>
+<script>
+const H = {{DATA}};
+const S = document.getElementById('scene'), A = document.getElementById('A'), B = document.getElementById('B'), C = document.getElementById('C');
+const el = (tag, cls, parent, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; parent.appendChild(e); return e; };
+const fit = (r, max) => Math.min(1, max / r.getBoundingClientRect().width);
+const harness = H.logoAt;
+const block = (parent, lines, offset, top, step) => {
+  const rows = lines.map(() => el('div', 'ln', parent));
+  const ws = lines.map((l, i) => l.map((w, j) => {
+    if (H.logo && harness && harness[0] === offset + i && harness[1] === j) { const img = el('img', 'logo blogo', rows[i]); img.src = H.logo; }
+    return el('span', 'wd', rows[i], w.text);
+  }));
+  const k = Math.min(1, ...rows.map(r => fit(r, 824)));
+  parent.style.setProperty('--k', k);
+  rows.forEach((r, i) => { r.style.top = (top + i * step * k) + 'px'; });
+  return { rows, ws, bottom: top + (lines.length - 1) * step * k + 108 * k };
+};
+const split = H.split;
+const a = block(A, H.lines.slice(0, split), 0, 250, 124);
+const b = block(B, H.lines.slice(split), split, 250, 124);
+const mark = H.mark, mw = (mark[0] < split ? a.ws[mark[0]] : b.ws[mark[0] - split])[mark[1]];
+mw.style.color = H.accent;
+
+// The terminal installs a pile of plugins; the kept ones are redacted, so the five stay a mystery until the slots.
+const term = document.getElementById('term'), rowsEl = document.getElementById('rows'), body = document.getElementById('body');
+term.querySelector('#tb span').textContent = H.terminal.title;
+const termTop = Math.max(a.bottom, b.bottom) + 70, ROW = 56, VIS = H.terminal.visible;
+term.style.top = termTop + 'px';
+body.style.height = (VIS * ROW + 34) + 'px';
+let kc = 0;
+const rows = H.terminal.rows.map((name, i) => {
+  const keep = H.terminal.keep.includes(i);
+  const r = el('div', 'row' + (keep ? ' keep' : ''), rowsEl);
+  el('span', 'pr', r, '>'); el('span', 'cmd', r, '/plugin install');
+  const nm = el('span', 'nm', r);
+  if (keep) { const rd = el('span', 'rd', nm); rd.style.width = (40 + name.length * 17) + 'px'; rd.style.background = kc++ % 2 ? H.second : H.accent; }
+  else nm.textContent = name;
+  const ok = el('span', 'ok', r, keep ? '✓ kept' : '✓');
+  return { r, nm, ok, keep };
+});
+const cur = el('span', 'cur', el('div', 'row', rowsEl));
+cur.parentNode.prepend(Object.assign(document.createElement('span'), { className: 'pr', textContent: '>' }));
+
+const tileY = 468, barTop = tileY + 182;
+const bar = document.getElementById('bar'), br = el('div', 'ln', C);
+const bw = H.bar.map(w => { const s = el('span', 'wd', br, w.text); s.style.color = '#fff'; return s; });
+br.style.setProperty('--k', fit(br, 780));
+br.style.left = '150px'; br.style.top = (barTop + 18) + 'px';
+Object.assign(bar.style, { top: barTop + 'px', width: (br.getBoundingClientRect().width + 60) + 'px', background: H.accent });
+const T = document.getElementById('tiles'), X = j => 192 + j * 174;
+const tiles = H.tiles.map((e, j) => { const d = el('div', 't', T, e); d.style.background = j % 2 ? H.second : H.accent; d.style.left = X(j) + 'px'; d.style.top = tileY + 'px'; return d; });
+const qs = H.tiles.map((e, j) => { const q = el('div', 'q', T, '?'); q.style.left = X(j) + 'px'; q.style.top = tileY + 'px'; q.style.transform = 'scaleX(0)'; return q; });
+
+const tl = gsap.timeline(), L = H.len;
+const slam = (e, t) => tl.fromTo(e, { scale: 1.9, opacity: 0, y: -30 }, { scale: 1, opacity: 1, y: 0, duration: 0.28, ease: 'back.out(2.2)' }, t);
+const a0 = H.lines[0][0].t, b0 = H.lines[split][0].t, mt = H.lines[mark[0]][mark[1]].t;
+H.lines.slice(0, split).forEach((l, i) => l.forEach((w, j) => slam(a.ws[i][j], w.t)));
+if (H.logo && harness) tl.fromTo('.blogo', { scale: 0, rotation: -180 }, { scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(2)' }, H.lines[harness[0]][harness[1]].t - 0.06);
+tl.fromTo(term, { y: 80, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: 'power3.out' }, a0);
+
+// Each row prints in a beat, ticks, and the list scrolls once it fills the window; the last row lands as line 3 starts.
+const n = rows.length, t0 = a0 + 0.2, step = Math.max(0.09, (b0 - 0.05 - t0) / n);
+rows.forEach((o, i) => {
+  const t = t0 + i * step;
+  tl.fromTo(o.r, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: step * 0.8, ease: 'steps(12)' }, t);
+  tl.to(o.ok, { opacity: 1, duration: 0.05 }, t + step * 0.8);
+  if (i + 1 >= VIS) tl.to(rowsEl, { y: -(i + 2 - VIS) * ROW, duration: step * 0.6, ease: 'power2.out' }, t);
+});
+tl.to(A, { y: -300, opacity: 0, duration: 0.24, ease: 'power3.in' }, b0 - 0.22);
+H.lines.slice(split).forEach((l, i) => l.forEach((w, j) => slam(b.ws[i][j], w.t)));
+tl.fromTo(mw, { scale: 1 }, { scale: 1.16, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, mt + 0.28);
+
+// From line 3 the rest are uninstalled (struck red, then collapsed) so only the kept five are left by the mark, which lights them.
+const drop = rows.filter(o => !o.keep), kept = rows.filter(o => o.keep), u0 = b0 + 0.1;
+tl.to(rowsEl, { y: 0, duration: 0.3, ease: 'power3.inOut' }, u0 + 0.15);
+drop.forEach((o, i) => {
+  tl.to(o.r, { color: '#ef4444', duration: 0.08 }, u0 + i * 0.03);
+  tl.to(o.r.querySelectorAll('span'), { color: '#ef4444', duration: 0.08 }, u0 + i * 0.03);
+  tl.to(o.r, { height: 0, opacity: 0, duration: 0.24, ease: 'power3.inOut' }, u0 + 0.22 + i * 0.04);
+});
+tl.to(cur.parentNode, { height: 0, opacity: 0, duration: 0.2 }, u0 + 0.22);
+kept.forEach((o, i) => tl.fromTo(o.r, { backgroundColor: 'rgba(0,0,0,0)' }, { backgroundColor: '#333333', duration: 0.12 }, mt + i * 0.05));
+kept.forEach((o, i) => tl.fromTo(o.ok, { scale: 1 }, { scale: 1.3, duration: 0.1, yoyo: true, repeat: 1 }, mt + i * 0.05));
+
+const f0 = H.bar[0].t, sweep = (H.bar[1] ?? H.bar[0]).t - 0.08;
+// The tiles drop above the terminal (they clear its top), which holds until the bar sweeps over it.
+tl.to(B, { y: -300, opacity: 0, duration: 0.24, ease: 'power3.in' }, f0 - 0.26);
+tl.to(term, { y: 260, scale: 0.8, opacity: 0, duration: 0.26, ease: 'power3.in' }, sweep - 0.2);
+tiles.forEach((d, j) => tl.fromTo(d, { y: -900, rotation: -40 }, { y: 0, rotation: 0, duration: 0.42, ease: 'bounce.out' }, f0 - 0.1 + j * 0.07));
+tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: 'power3.out' }, sweep);
+bw.forEach((s, j) => slam(s, sweep + 0.06 + j * 0.06));
+tl.fromTo(S, { scale: 1.05 }, { scale: 1, duration: 0.3, ease: 'power2.out' }, sweep + 0.12);
+tiles.forEach((d, j) => {
+  tl.to(d, { scaleX: 0, duration: 0.1, ease: 'power1.in' }, L - 0.82 + j * 0.04);
+  tl.to(qs[j], { scaleX: 1, duration: 0.12, ease: 'power1.out' }, L - 0.72 + j * 0.04);
+});
+tl.to('#slots', { opacity: 1, duration: 0.15 }, L - 0.46);
+tl.to(C, { y: -60, opacity: 0, duration: 0.22, ease: 'power2.in' }, L - 0.48);
+qs.forEach((q, j) => tl.to(q, { left: 123 + j * 166.8 + 83.4, top: 200, scale: 0.62, backgroundColor: '#ffffff', color: '#c9c9c9', duration: 0.3, ease: 'power3.inOut' }, L - 0.44 + j * 0.02));
+// Beacon draws a page's first frame without GSAP's from-states (everything shows finished), so hide the scene for it.
+window.__frame = t => { S.style.visibility = t < 0.02 ? 'hidden' : ''; };
+</script>

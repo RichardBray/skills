@@ -15,9 +15,12 @@ export type Intro = { icon: string; accent: string; soft: string; ink: string; p
 //   while every price is struck, the deal prices pop in, the total counts down and a SAVED stamp lands; then as desk.
 // clip: over an AI video clip (cfg.hook.clip, placed under the graphic): lines up to `split` (default 2) pop in as white
 //   caption pills, the rest replace them with the logo, `mark` takes the accent; on the bar a solid panel wipes up, then as desk.
+// terminal: lines up to `split` (default 2) slam in, the harness logo before its first word, while a terminal prints
+//   `/plugin install` rows (the five `keep` rows redacted); the rest replace them, and on `mark` every other row is
+//   struck red and collapses, leaving the five; then the tiles drop and the bar sweeps in.
 // All end on the regular "?" slot row. The harness logo (cfg.hookLogo) sits before the first shown harness name.
 export type Hook = {
-  style: "burst" | "desk" | "ledger" | "receipt" | "clip";
+  style: "burst" | "desk" | "ledger" | "receipt" | "clip" | "terminal";
   lines: string[];
   bar: string;
   mark: string;
@@ -36,6 +39,8 @@ export type Hook = {
   // clip: the intro video file in the folder, and where its caption lines change over.
   clip?: string;
   split?: number;
+  // terminal: the window title, the plugin names it installs and the indices of the five kept (redacted) ones; `visible` rows show at once (default 9).
+  terminal?: { title: string; rows: string[]; keep: number[]; visible?: number };
 };
 
 export type Tool ={ chip: string; prompt: string; win: string };

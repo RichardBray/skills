@@ -38,6 +38,7 @@ Pick a pattern that has done well, write it for the video's audience, and keep i
 | Claude finance | Most people don't realize Claude can run their finances. You only need these 5 connectors. | ledger | |
 | ChatGPT deals | Never pay full price again. ChatGPT finds the deal with these 5 apps. | receipt | |
 | Claude travel | Travel sites are going to hate this. Claude can now plan your whole trip with these 5 connectors. | clip (tilt-shift miniature airport) | |
+| Claude Code | Just started using Claude Code? These are the only 5 plugins you need. | terminal | |
 
 Fill in Result (views, average view duration) once a video has been up a week, and lean toward what wins.
 
