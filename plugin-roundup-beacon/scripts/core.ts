@@ -54,7 +54,7 @@ c.style.left=(t.left-4)+'px';c.style.top=(t.top-6)+'px';c.style.width=(t.width+8
 const u=document.getElementById('cu');u.style.left=(t.left-4)+'px';u.style.top=(t.top+t.height/2-25)+'px';});
 </script>`);
 const RT = 765, RS = 220;
-const ucs: Array<[string, string, string[]]> = [['People search & profiles','107.5K',['pi-fullenrich.com.png','pi-blitz-api.ai.png','pi-enrichlayer.png']],['Email & phone finding','93.5K',['pi-anymailfinder.com.png','pi-quickenrich.io.png','apollo.io.png']],['Job postings & hiring','64.6K',['pi-www.workable.com.png','pi-www.greenhouse.com.png','pi-www.ashbyhq.com.png']]];
+const ucs: Array<[string, string, string[]]> = [['People search & profiles','107.5K',['pi-fullenrich.com.png','pi-blitz-api.ai.png','pi-enrichlayer.png']],['Email & phone finding','93.5K',['pi-anymailfinder.com.png','pi-quickenrich.io.png','apollo.io.png']],['Job postings & hiring','64.6K',['crustdata.com.png','pi-blitz-api.ai.png','sumble.com.png']]];
 const fcRows = (cfg.fc?.rows ?? ucs).map((u,i)=>`<div data-layer=uc${i} class=uc style="top:${RT+i*RS}px"><div class=ucl><div class=uct>${u[0]}</div><div class=ucn>${cfg.fc?.rows ? u[1] : `${u[1]} calls · last 24h`}</div></div><div class=ucp>${u[2].map(x=>`<img src=${x}>`).join('')}</div></div>`).join('');
 const provIcons=['wikipedia.org','apollo.io','shopify.com','oriane.xyz','fiscal.ai','pi-fullenrich.com','benzinga.com','similarweb.com'];
 const tile = (n: string, i: number) => `<div class=pwall style="left:${i*290}px;top:0"><img src=${/\.(png|svg)$/.test(n) ? n : n + '.png'}></div>`;
