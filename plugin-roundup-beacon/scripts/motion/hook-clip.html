@@ -1,0 +1,85 @@
+<style>
+#scene{position:absolute;inset:0}
+#A,#B,#C{position:absolute;inset:0;--k:1}
+.ln{position:absolute;left:120px;display:flex;align-items:center;gap:calc(12px*var(--k))}
+.wd{display:inline-block;font-family:"Suisse Intl","Helvetica Neue",sans-serif;font-weight:500;font-size:calc(96px*var(--k));letter-spacing:calc(-3.5px*var(--k));line-height:1.02;color:#262626;white-space:nowrap;background:#fff;padding:calc(10px*var(--k)) calc(20px*var(--k)) calc(14px*var(--k));border-radius:calc(22px*var(--k))}
+.logo{background:#fff;border-radius:calc(22px*var(--k));padding:calc(18px*var(--k))}
+.logo{width:calc(80px*var(--k));height:calc(80px*var(--k));display:block;flex:none}
+#panel{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#f9f9f9;transform-origin:50% 100%}
+#bar{position:absolute;left:120px;height:152px;border-radius:28px;transform-origin:0 50%}
+.bw{display:inline-block;font-family:"Suisse Intl","Helvetica Neue",sans-serif;font-weight:500;font-size:calc(108px*var(--k));letter-spacing:calc(-4px*var(--k));line-height:1;color:#fff;white-space:nowrap}
+.bl{position:absolute;display:flex;align-items:center;gap:calc(28px*var(--k))}
+#tiles{position:absolute;inset:0}
+.t{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:30px;display:flex;align-items:center;justify-content:center;font-size:58px}
+.q{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:30px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Suisse Intl","Helvetica Neue",sans-serif;font-weight:500;font-size:74px}
+#slots{position:absolute;left:120px;top:160px;width:840px;height:80px;border:3px solid #e5e5e5;background:#fff;border-radius:24px;box-sizing:border-box;opacity:0}
+</style>
+<div id=scene>
+  <div id=A></div>
+  <div id=B></div>
+  <div id=panel></div>
+  <div id=slots></div>
+  <div id=C><div id=bar></div></div>
+  <div id=tiles></div>
+</div>
+<script>
+const H = {{DATA}};
+const S = document.getElementById('scene'), A = document.getElementById('A'), B = document.getElementById('B'), C = document.getElementById('C');
+const el = (tag, cls, parent, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; parent.appendChild(e); return e; };
+const fit = (r, max) => Math.min(1, max / r.getBoundingClientRect().width);
+// Each word is a solid white pill: Beacon draws half-transparent pixels light, so a soft scrim over the clip would haze.
+const pills = (parent, lines, top, step, logoFirst) => {
+  const rows = lines.map(() => el('div', 'ln', parent));
+  const ws = lines.map((l, i) => {
+    if (logoFirst && i === 0 && H.logo) { const img = el('img', 'logo blogo', rows[0]); img.src = H.logo; }
+    return l.map(w => el('span', 'wd', rows[i], w.text));
+  });
+  const k = Math.min(1, ...rows.map(r => fit(r, 840)));
+  parent.style.setProperty('--k', k);
+  rows.forEach((r, i) => { r.style.top = (top + i * step * k) + 'px'; });
+  return { rows, ws };
+};
+const split = H.split;
+const a = pills(A, H.lines.slice(0, split), 270, 150, false);
+const b = pills(B, H.lines.slice(split), 270, 150, true);
+const mark = H.mark;
+if (mark) (mark[0] < split ? a.ws[mark[0]] : b.ws[mark[0] - split])[mark[1]].style.color = H.accent;
+
+const tileY = 560, barTop = tileY + 182;
+const bar = document.getElementById('bar'), br = el('div', 'bl', C);
+const bw = H.bar.map(w => el('span', 'bw', br, w.text));
+br.style.setProperty('--k', fit(br, 780));
+br.style.left = '150px'; br.style.top = (barTop + 18) + 'px';
+Object.assign(bar.style, { top: barTop + 'px', width: (br.getBoundingClientRect().width + 60) + 'px', background: H.accent });
+const T = document.getElementById('tiles'), X = j => 192 + j * 174;
+const tiles = H.tiles.map((e, j) => { const d = el('div', 't', T, e); d.style.background = j % 2 ? H.second : H.accent; d.style.left = X(j) + 'px'; d.style.top = tileY + 'px'; return d; });
+const qs = H.tiles.map((e, j) => { const q = el('div', 'q', T, '?'); q.style.left = X(j) + 'px'; q.style.top = tileY + 'px'; q.style.transform = 'scaleX(0)'; return q; });
+
+const tl = gsap.timeline(), L = H.len;
+const slam = (e, t) => tl.fromTo(e, { scale: 1.8, opacity: 0, y: -24 }, { scale: 1, opacity: 1, y: 0, duration: 0.26, ease: 'back.out(2.2)' }, t);
+H.lines.slice(0, split).forEach((l, i) => l.forEach((w, j) => slam(a.ws[i][j], w.t)));
+const b0 = H.lines[split][0].t;
+tl.to(A, { y: -60, opacity: 0, duration: 0.2, ease: 'power2.in' }, b0 - 0.22);
+if (H.logo) tl.fromTo('.blogo', { scale: 0, rotation: -180 }, { scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(2)' }, b0 - 0.04);
+H.lines.slice(split).forEach((l, i) => l.forEach((w, j) => slam(b.ws[i][j], w.t)));
+if (mark) {
+  const mw = (mark[0] < split ? a.ws[mark[0]] : b.ws[mark[0] - split])[mark[1]];
+  tl.fromTo(mw, { scale: 1 }, { scale: 1.18, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, H.lines[mark[0]][mark[1]].t + 0.26);
+}
+// The bar's first word wipes a solid panel up over the clip, so the slot row lands on the usual page colour.
+const f0 = H.bar[0].t, sweep = (H.bar[1] ?? H.bar[0]).t - 0.08;
+tl.fromTo('#panel', { scaleY: 0 }, { scaleY: 1, duration: 0.34, ease: 'power3.inOut' }, f0 - 0.3);
+tl.to(B, { y: -80, opacity: 0, duration: 0.22, ease: 'power2.in' }, f0 - 0.2);
+tiles.forEach((d, j) => tl.fromTo(d, { y: -900, rotation: -40 }, { y: 0, rotation: 0, duration: 0.42, ease: 'bounce.out' }, f0 + j * 0.07));
+tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: 'power3.out' }, sweep);
+bw.forEach((s, j) => slam(s, sweep + 0.06 + j * 0.06));
+tiles.forEach((d, j) => {
+  tl.to(d, { scaleX: 0, duration: 0.1, ease: 'power1.in' }, L - 0.82 + j * 0.04);
+  tl.to(qs[j], { scaleX: 1, duration: 0.12, ease: 'power1.out' }, L - 0.72 + j * 0.04);
+});
+tl.to('#slots', { opacity: 1, duration: 0.15 }, L - 0.46);
+tl.to(C, { y: -60, opacity: 0, duration: 0.22, ease: 'power2.in' }, L - 0.48);
+qs.forEach((q, j) => tl.to(q, { left: 123 + j * 166.8 + 83.4, top: 200, scale: 0.62, backgroundColor: '#ffffff', color: '#c9c9c9', duration: 0.3, ease: 'power3.inOut' }, L - 0.44 + j * 0.02));
+// Beacon draws a page's first frame without GSAP's from-states (everything shows finished), so hide the scene for it.
+window.__frame = t => { S.style.visibility = t < 0.02 ? 'hidden' : ''; };
+</script>
