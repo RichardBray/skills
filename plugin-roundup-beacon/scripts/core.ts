@@ -55,11 +55,12 @@ const u=document.getElementById('cu');u.style.left=(t.left-4)+'px';u.style.top=(
 </script>`);
 const RT = 765, RS = 220;
 const ucs: Array<[string, string, string[]]> = [['People search & profiles','107.5K',['pi-fullenrich.com.png','pi-blitz-api.ai.png','pi-enrichlayer.png']],['Email & phone finding','93.5K',['pi-anymailfinder.com.png','pi-quickenrich.io.png','apollo.io.png']],['Job postings & hiring','64.6K',['pi-www.workable.com.png','pi-www.greenhouse.com.png','pi-www.ashbyhq.com.png']]];
-const fcRows = ucs.map((u,i)=>`<div data-layer=uc${i} class=uc style="top:${RT+i*RS}px"><div class=ucl><div class=uct>${u[0]}</div><div class=ucn>${u[1]} calls · last 24h</div></div><div class=ucp>${u[2].map(x=>`<img src=${x}>`).join('')}</div></div>`).join('');
+const fcRows = (cfg.fc?.rows ?? ucs).map((u,i)=>`<div data-layer=uc${i} class=uc style="top:${RT+i*RS}px"><div class=ucl><div class=uct>${u[0]}</div><div class=ucn>${cfg.fc?.rows ? u[1] : `${u[1]} calls · last 24h`}</div></div><div class=ucp>${u[2].map(x=>`<img src=${x}>`).join('')}</div></div>`).join('');
 const provIcons=['wikipedia.org','apollo.io','shopify.com','oriane.xyz','fiscal.ai','pi-fullenrich.com','benzinga.com','similarweb.com'];
-const tile = (n: string, i: number) => `<div class=pwall style="left:${i*290}px;top:0"><img src=${n}.png></div>`;
+const tile = (n: string, i: number) => `<div class=pwall style="left:${i*290}px;top:0"><img src=${/\.(png|svg)$/.test(n) ? n : n + '.png'}></div>`;
 const more = `<div class=pwall style="left:580px;top:0;background:#fa5d19;border-color:#fa5d19"><span class=more>&amp; more</span></div>`;
-const wall = [0,1].map(r => `<div data-layer=wall${r} class=wrow style="top:${RT+r*RS}px">${provIcons.slice(r*3, r*3+3).map((n,i)=>tile(n,i)).join('')}</div>`).join('') + `<div data-layer=wall2 class=wrow style="top:${RT+2*RS}px">${provIcons.slice(6,8).map((n,i)=>tile(n,i)).join('')}${more}</div>`;
+const wallIcons = cfg.fc?.wall ?? provIcons;
+const wall = [0,1].map(r => `<div data-layer=wall${r} class=wrow style="top:${RT+r*RS}px">${wallIcons.slice(r*3, r*3+3).map((n,i)=>tile(n,i)).join('')}</div>`).join('') + `<div data-layer=wall2 class=wrow style="top:${RT+2*RS}px">${wallIcons.slice(6,8).map((n,i)=>tile(n,i)).join('')}${more}</div>`;
 const hookRects: Rect[] | null = existsSync(resolve(DIR, 'rects-hook.json')) ? JSON.parse(readFileSync(resolve(DIR, 'rects-hook.json'), 'utf8')) as Rect[] : null;
 const textRight = hookRects?.find(a => a[0] === 'plugins');
 // A long noun ("marketing plugins") would push the bar past the safe zone's x 960: shrink the number and noun together.

@@ -37,7 +37,8 @@ if (mode === 'intro') {
   const { marks } = await import('./spec.ts');
   const start = r3(p - 0.05), dur = r3(marks.rowsAt - start);
   if (dur < 3) console.warn(`WARN only ${dur}s between "private" and the rows: the graphic will feel rushed`);
-  const html = tpl('private.html').replaceAll('{{UNLOCK}}', String(r3(Math.max(1.2, a - start - 0.05)))).replace('{{EXIT}}', String(r3(dur - 0.45)));
+  const locks = cfg.fc?.locks ?? ['People profiles', 'Work emails', 'Job postings', 'Company data', 'Funding rounds', 'Ad libraries'];
+  const html = tpl('private.html').replace('{{LOCKS}}', JSON.stringify(locks)).replaceAll('{{UNLOCK}}', String(r3(Math.max(1.2, a - start - 0.05)))).replace('{{EXIT}}', String(r3(dur - 0.45)));
   writeFileSync(resolve(DIR, 'motion-private.html'), html);
   console.log(`motion-private.html: motion_add at ${start} for ${dur}s, then motion_code with the file's text`);
 } else if (mode === 'hook') {

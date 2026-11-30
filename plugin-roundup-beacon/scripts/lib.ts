@@ -35,6 +35,11 @@ export type Hook = {
 
 export type Tool ={ chip: string; prompt: string; win: string };
 
+// What the Firecrawl scene says and shows for this video's audience; each part falls back to the people/emails/jobs default.
+// `live`: the spoken "Live data on <live>, and much more." `rows`: three use-case rows of [title, subtitle, three icon files];
+// `wall`: eight icon files for the provider wall; `locks`: six data-source names on the padlock graphic.
+export type Fc = { live?: string; rows?: Array<[string, string, string[]]>; wall?: string[]; locks?: string[] };
+
 export type Cfg = {
   fcPos: number;
   hookRadius?: number;
@@ -56,6 +61,7 @@ export type Cfg = {
   hookLine?: string;
   hook?: Hook;
   intro?: Intro;
+  fc?: Fc;
 };
 
 export async function loadCfg(dir: string): Promise<Cfg> {

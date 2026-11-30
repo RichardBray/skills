@@ -20,7 +20,7 @@ const cfg = await loadCfg(DIR);
 const TAG = '[warm, upbeat, like telling a friend]';
 const VOICE = { voice_id: '933563129e564b19a115bedd57b7406a', model: 'drama-3', note: 'Fish Audio Sarah. Pass `text` to the fish-audio text_to_speech MCP tool with these two fields, then download the mp3 URL to `file`.' };
 const ORD = ['One', 'Two', 'Three', 'Four', 'Five'], NUM = ['', 'one', 'two', 'three', 'four', 'five'];
-const FC_LINE = `<emphasis>Firecrawl</emphasis>. The <emphasis>knowledge library</emphasis> for your agent. It gives ${cfg.harness} <emphasis>private data sources</emphasis> it wouldn't usually have access to. Live data on people, emails, jobs, and <emphasis>much more</emphasis>. All from one place.`;
+const FC_LINE = `<emphasis>Firecrawl</emphasis>. The <emphasis>knowledge library</emphasis> for your agent. It gives ${cfg.harness} <emphasis>private data sources</emphasis> it wouldn't usually have access to. Live data on ${cfg.fc?.live ?? 'people, emails, jobs'}, and <emphasis>much more</emphasis>. All from one place.`;
 // Long pauses in FC_LINE before "Live data on people...": after "Four,", "Firecrawl.", "agent." and "access to.".
 const FC_CUE_PAUSE = 4;
 const say = (n: string) => cfg.say?.[n] ?? n;
