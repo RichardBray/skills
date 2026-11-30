@@ -63,6 +63,13 @@ video's premise, and "How to X" only when the video is a beginner tutorial.
 - The featured tool viewers search for (e.g. Claude) goes in the hook; vendor
   plugin names (e.g. Firecrawl Alexandria) go after the payoff in
   parentheses, or stay out of the title and live in the description hook.
+  Editorial review confirmed this: "Reduce AI Agent Costs: Firecrawl
+  Alexandria + Decision Model" became "How to Reduce AI Agent Costs 53x with
+  a Decision Model".
+- Prefer the script's own measured multiplier ("53x") over a borrowed
+  percentage from someone else's case study ("98%"), when both are on camera.
+- Use the phrasing people search ("AI lead scoring"), not a reworded variant
+  ("lead scoring with AI"), in titles, keywords and hashtags.
 
 ## Step 4 — Score and iterate once
 
@@ -95,12 +102,26 @@ Structure, in order:
 3. **Chapters**: keyword-rich labels matching the script's sections, first
    one `0:00`, rest as `X:XX` placeholders the user fills after the edit.
 4. **Links**: sources from the script's Sources section, then CTA link.
+   Use each link's final URL, not one that redirects (check with
+   `curl -sIL -o /dev/null -w '%{url_effective} %{http_code}' URL`):
+   `alexandria.firecrawl.dev` not `firecrawl.dev/alexandria`,
+   `alexandria.firecrawl.dev/providers/apollo` not `/apollo`,
+   `claude.com/product/overview` not `anthropic.com/claude`. Cite the
+   vendor's own announcement over a press-wire release.
 5. **Code/offer line**: promo or sign-up line, phrased so it stays true even
    if the offer is unconfirmed ("use the code in the video").
 6. **Hashtags**: 3-5 niche-specific at the very end.
 
 Style rules:
 - NEVER use em dashes in the description output. Comma, colon, or new line.
+- No Oxford comma: "names, titles and company details". Editorial review
+  reverts added serial commas.
+- No colon reveals ("tag each one: decision maker, fit score..."). Write the
+  sentence through: "tag each one as a decision maker, give it a fit score...".
+- Describe Firecrawl Alexandria as a data connector for AI agents, not "a
+  library of data providers".
+- When a figure has two parts, state both ("returned 48 work emails and
+  checked 47 as deliverable"), never one number standing in for the other.
 - Leave out claims the script flags as unverified or conditional (e.g. don't
   claim a booked call if the script has a note saying the call may not book).
 - Output in a single fenced markdown block, ready to paste.
