@@ -41,7 +41,7 @@ Pick a pattern that has done well, write it for the video's audience, and keep i
 | Claude Code | Just started using Claude Code? These are the only 5 plugins you need. | terminal | |
 | ChatGPT investing | Wall Street pays thirty grand a year for this. ChatGPT gets you close with these 5 apps. | clip (Pixar investor riding a chart line) | |
 | ChatGPT students | Most students don't know ChatGPT can do this. With these 5 apps. | clip (claymation raccoon waking on textbooks) | |
-| ChatGPT social media | Stop using ChatGPT without these 5 social media plugins. | control (the "?" tiles), the baseline for the new intros | |
+| ChatGPT social media | Your feed is about to blow up. ChatGPT runs your socials with these 5 apps. | clip (needle-felted fox creator, hearts burst from its phone); replaced a control cut the owner found flat | |
 
 Fill in Result (views, average view duration) once a video has been up a week, and lean toward what wins.
 
