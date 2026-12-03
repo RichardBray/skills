@@ -43,6 +43,7 @@ Pick a pattern that has done well, write it for the video's audience, and keep i
 | ChatGPT students | Most students don't know ChatGPT can do this. With these 5 apps. | clip (claymation raccoon waking on textbooks) | |
 | ChatGPT social media | Your feed is about to blow up. ChatGPT runs your socials with these 5 apps. | clip (needle-felted fox creator, hearts burst from its phone); replaced a control cut the owner found flat | |
 | Claude sales | Stop chasing leads by hand. Claude runs your whole pipeline with these 5 connectors. | clip (photoreal 1990s soap-opera VHS: a sweaty rep slams the phone down on "by hand", papers fly, facepalm) | |
+| Claude SEO | SEO agencies charge three grand a month for this. Claude does it all with these 5 connectors. | clip (black-and-white 1940s film noir: a detective pins the last string on a corkboard, turns to camera and tips his hat; take sped to 1.2x so the look lands before the panel) | |
 
 Fill in Result (views, average view duration) once a video has been up a week, and lean toward what wins.
 
