@@ -42,6 +42,7 @@ Pick a pattern that has done well, write it for the video's audience, and keep i
 | ChatGPT investing | Wall Street pays thirty grand a year for this. ChatGPT gets you close with these 5 apps. | clip (Pixar investor riding a chart line) | |
 | ChatGPT students | Most students don't know ChatGPT can do this. With these 5 apps. | clip (claymation raccoon waking on textbooks) | |
 | ChatGPT social media | Your feed is about to blow up. ChatGPT runs your socials with these 5 apps. | clip (needle-felted fox creator, hearts burst from its phone); replaced a control cut the owner found flat | |
+| Claude sales | Stop chasing leads by hand. Claude runs your whole pipeline with these 5 connectors. | clip (photoreal 1990s soap-opera VHS: a sweaty rep slams the phone down on "by hand", papers fly, facepalm) | |
 
 Fill in Result (views, average view duration) once a video has been up a week, and lean toward what wins.
 
