@@ -44,6 +44,8 @@ Pick a pattern that has done well, write it for the video's audience, and keep i
 | ChatGPT social media | Your feed is about to blow up. ChatGPT runs your socials with these 5 apps. | clip (needle-felted fox creator, hearts burst from its phone); replaced a control cut the owner found flat | |
 | Claude sales | Stop chasing leads by hand. Claude runs your whole pipeline with these 5 connectors. | clip (photoreal 1990s soap-opera VHS: a sweaty rep slams the phone down on "by hand", papers fly, facepalm) | |
 | Claude SEO | SEO agencies charge three grand a month for this. Claude does it all with these 5 connectors. | clip (black-and-white 1940s film noir: a detective pins the last string on a corkboard, turns to camera and tips his hat; take sped to 1.2x so the look lands before the panel) | |
+| ChatGPT renting | Landlords are going to hate this. ChatGPT finds your next place with these 5 apps. | clip (1930s rubber-hose black-and-white cartoon: a top-hatted landlord waves a rent-up notice, the wind snatches it and his hat, he flails and hops after them) | |
+| ChatGPT car buying | Car dealers don't want you to know this. ChatGPT gets you the best deal with these 5 apps. | clip (1980s synthwave neon: a price-tag dealership sign sparks out, then a chrome wedge sports car peels away down the grid; real-car stills kept coming out DeLorean or Countach, so ask for an invented car) | |
 
 Fill in Result (views, average view duration) once a video has been up a week, and lean toward what wins.
 
