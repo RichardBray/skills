@@ -1,6 +1,6 @@
 # website-reference-curator
 
-Owns the shared website reference library that [`reference-led-websites`](../reference-led-websites) reads: site records, evidence, discovery tracking and component suppliers. See that skill's README for the build workflow.
+Owns the shared website reference library: site records, evidence, discovery tracking and component suppliers.
 
 This skill collects and maintains references. It does not build client websites.
 
@@ -9,8 +9,6 @@ This skill collects and maintains references. It does not build client websites.
 ```sh
 npx skills add https://github.com/RichardBray/skills --skill website-reference-curator
 ```
-
-Install it as a sibling of `reference-led-websites` and the builder finds the library automatically.
 
 ## Prerequisites
 

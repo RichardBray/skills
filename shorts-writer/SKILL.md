@@ -34,4 +34,3 @@ Write the script directly. Create a new directory named after the topic inside t
 
 Start the file with 1–4 candidate `#` titles. Spoken lines only after that. Production cues go in square brackets on their own line. Add a `## test prompt` block with the exact prompt used in the demo when there was one, and a short `## notes` block for idea ids, accounts, and source files.
 
-After saving, if `~/.config/voice-clone/reference.wav` exists, offer once to voice the script with the `say-as-me` skill. Don't generate audio unless the user says yes; it costs a few cents.

@@ -8,12 +8,9 @@ A collection of AI agent skills for content creation and developer tooling. Comp
 
 | Skill | Command | Description |
 |-------|---------|-------------|
-| Tweet | `/tweet` | Generate 5 tweet options with character counts |
 | Shorts Writer | `/shorts-writer` | Write short video scripts for developer-focused tech shorts |
-| Say as Me | `/say-as-me` | Speak a script in your own cloned voice (Qwen3-TTS on Replicate) |
 | Short Edit | `/short-edit` | Edit a recorded talking-head short: 1.2x speed-up, green-screen paper-cutout animation, phrase captions with logo pops, Shorts title research, descriptions and thumbnails |
 | Short Edit (Beacon) | `/short-edit-beacon` | Dress a short inside a Beacon project: rough cut, half/full-screen camera with punch-ins, 400px screenshots with highlighter wipes, motion graphics, B-roll, real logos, middle captions, Auphonic |
-| Short | `/short` | Make a vertical 9:16 YouTube Short from a topic or script: editable script, cloned or recorded voice, captions, motion graphics, music, sound effects |
 | Title Score | `/title-score` | Score a YouTube title 0-100 with a vidIQ-style heuristic breakdown |
 | Title Research | `/title-research` | Mine real top-performing YouTube titles for a topic, then generate and rank candidates |
 | Video Script | `/video-script` | Write and check a YouTube script from the channel's retention data and the lessons from past scripts (needs the firecrawl-data repo) |
@@ -22,17 +19,13 @@ A collection of AI agent skills for content creation and developer tooling. Comp
 
 | Skill | Command | Description |
 |-------|---------|-------------|
-| Reference-led Websites | `/reference-led-websites` | Turn a client brief into a build prompt, then build a brand-specific site from curated references |
 | Website Reference Curator | `/website-reference-curator` | Collect and maintain the shared library of website references, evidence and components |
 
-These two are a pair: the curator owns the library, the builder reads it. Install both, ideally as siblings, and see [`reference-led-websites`](reference-led-websites/README.md) for the two-session workflow.
 
 ### Developer tooling
 
 | Skill | Command | Description |
 |-------|---------|-------------|
-| Prune Context File | `/prune-context-file` | Audit and prune CLAUDE.md/AGENTS.md using evidence-based criteria |
-| Sync Docs | `/sync-docs` | Update a docs site to reflect code changes on the current branch before opening a PR |
 | Finish Feature | `/finish-feature` | Ship a feature: lint, test, commit, push, PR, review loop, risk-rated PR description |
 | Delegate | `/delegate` | Route subtasks to other models (glm, gpt, grok, Claude subagents) with cost/quality routing |
 

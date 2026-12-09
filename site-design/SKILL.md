@@ -7,7 +7,7 @@ description: Build and refine polished public-facing websites from a brief or ex
 
 Use the design process learned from the Hummingbird project, not its visual identity. The outcome is a coherent site that fits the client's audience and makes the next action obvious. Do not automatically reproduce its cream palette, serif headings, watercolour illustrations, wavy dividers or booking flow.
 
-This skill works directly from a brief or existing project. If a separate build prompt or curated-library selection is requested, use `reference-led-websites` when available. Do not require that companion or restart an already established design process.
+This skill works directly from a brief or existing project. Do not restart an already established design process.
 
 ## Establish the direction
 

@@ -5,7 +5,7 @@ description: Collect, inspect and maintain website design references, evidence a
 
 # Website reference curator
 
-Own the reusable website reference library. Turn source websites and component suppliers into evidence-backed records that a builder can search and assess. Do not build client websites or generate website build prompts here; use `reference-led-websites` for those tasks.
+Own the reusable website reference library. Turn source websites and component suppliers into evidence-backed records that a builder can search and assess. Do not build client websites here.
 
 ## Scope and storage
 
