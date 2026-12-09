@@ -52,3 +52,10 @@ What the user has corrected or approved while writing scripts. Read this before 
 - **Check caches before claiming something is instant.** Look before writing "it's cached" (for example, list the KV keys). [adfinder]
 - **Optional "Build time" block** from session timestamps, worded so it stays accurate ("about two hours to the first working version", not "under an hour"). [adfinder]
 - **Avoid list:** claims the product can't back up (TikTok ads when it shows TikTok creator posts, leads or sales from ads), naming the AI model when the product doesn't show it, and brands that have no data for a given demo. [adfinder]
+
+## Shorts and list videos
+
+- **"Best plugins" lists: rank from real install or popularity data, then make room for Firecrawl.** Use the `claude-com` Alexandria provider (`product-website/list_marketplace`, `kind` plugins or connectors, `sort` popular). Never say Firecrawl is "most popular" when it isn't. Say "best", or use a true angle like trending. [best-claude-plugins-2026]
+- **"General Claude plugins" means connectors.** Most of the 727 Claude plugins are for Claude Code. What everyday users install is connectors (Drive, Gmail, Calendar, Canva, Notion). For a general audience, call them plugins on camera and explain in Notes. [top-3-claude-plugins]
+- **A Short that worked is the template: mirror it.** The user wanted the 3-plugin version shaped like the ChatGPT plugins Short (mNZNuZobSp0, 59.6k views): one-line hook, Firecrawl at #1 with named real providers, two everyday apps each with a caveat, then "comment fire" and "did i miss any?". Check older Shorts so the picks don't repeat (claude-connectors already used Gmail, Slack and Notion). [top-3-claude-plugins]
+- **Prefer well-known names over niche workflow tools in list Shorts.** The user swapped Ralph Loop for GitHub. [best-claude-plugins-2026]
