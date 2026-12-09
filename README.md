@@ -14,6 +14,7 @@ A collection of AI agent skills for content creation and developer tooling. Comp
 | Title Score | `/title-score` | Score a YouTube title 0-100 with a vidIQ-style heuristic breakdown |
 | Title Research | `/title-research` | Mine real top-performing YouTube titles for a topic, then generate and rank candidates |
 | Video Script | `/video-script` | Write and check a YouTube script from the channel's retention data and the lessons from past scripts (needs the firecrawl-data repo) |
+| Video to Article | `/video-to-article` | Turn a video into a search-first article with quotable answers, tables, FAQs and screenshots from the video |
 
 ### Websites
 
