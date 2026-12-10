@@ -17,6 +17,9 @@ What the user has corrected or approved while writing scripts. Read this before 
 - **A bigger-picture thesis beats a "what changes for you" news opener.** The user rewrote a deals-recap intro into "ai companies aren't just selling you the models anymore, they're buying the tools around them / so I'm going to explain exactly what their end goal is". [openai-meta-coding-tools]
 - **Never rewrite lines the user wrote themselves, even when they promise more than the body delivers.** A curiosity promise at the end of the intro ("exactly what their end goal is") is worth keeping; fix the body so it pays off, and only suggest intro changes as before/after. I swapped the user's ending for a flatter "what each deal means for you" and they had me put theirs back. [openai-meta-coding-tools]
 - **Size claims must be true of what you'll show.** "Under 60 lines of code" applies to the tutorial server, not the full app; say "the core of it". Check with `wc -l` before writing the number. [adfinder]
+- **Lead with the biggest known number even if it's old news, then say it's not new and pivot to what is.** The user picked "anthropic cut over 80% of claude code's system prompt" over "anthropic just tested what happens when you load claude up with rules", then "now deleting rules isn't new / but this time anthropic have the figures to back it up". [anthropic-delete-rules]
+- **Don't make a known practice the "but wait" question.** "does deleting rules actually help?" was rejected because people already know it does. Ask the practical next question instead ("so which rules should you actually delete"). [anthropic-delete-rules]
+- **For research or blog-post videos, the intro promises "the N things from their research everyone should use" and that I ran each one for real.** Then the honest surprise result is teased ("one result really surprised me") and paid off in the Outro. [anthropic-delete-rules]
 
 ## Exp
 
@@ -38,6 +41,7 @@ What the user has corrected or approved while writing scripts. Read this before 
 - **Say what a run costs** whenever viewers will spend their own credits following along: one line with the number, plus how the finished app avoids paying it twice (caching). [adfinder]
 - **Write the build section from the real repo.** Read every tutorial branch before writing: what each one adds, the exact calls and options, line counts. Each branch becomes a numbered step with `[checkout <branch>, highlight ...]` cues and a `[results]` placeholder for the run. [adfinder]
 
+- **Key-things videos: 3 key things, each with the source's number then my own run as proof.** Only pick things a real run proves; the rest go in one quick line in Exp with the source's numbers, and "run it yourself and test before and after" closes the Outro instead of being a 4th point. [anthropic-delete-rules]
 - **The Outro can widen the idea instead of recapping it:** "swap those providers out and it's a different app", with three or four categories from the provider catalogue. [adfinder]
 - **Tutorial code is for reading:** clear names over comments, explicit steps over clever ones, and each branch only adds to the last. Longer code is fine, but update any line count the script quotes. [adfinder]
 
