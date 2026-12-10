@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:S;src:url(logos/SuisseIntl-400.woff2);font-weight:400}
+@font-face{font-family:S;src:url(logos/SuisseIntl-500.woff2);font-weight:500 800}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f4f1ec;font-family:S,"Helvetica Neue",sans-serif;color:#151515}
+#stage{position:absolute;left:0;top:0;width:1080px;height:960px;overflow:hidden}
+#stage.full{height:1920px}
+.abs{position:absolute}
+.hdr{position:absolute;left:64px;top:52px;font-size:30px;letter-spacing:.14em;font-weight:500;text-transform:uppercase;display:flex;align-items:center;gap:16px;color:#222}
+.hdr i{width:22px;height:22px;border-radius:50%;border:4px solid #FA5D19;display:block}
+.paper{background:#fff;border-radius:26px;box-shadow:0 16px 0 rgba(0,0,0,.06),0 2px 0 rgba(0,0,0,.05)}
+.torn{clip-path:polygon(0 0,100% 0,100% 94%,96% 97%,91% 94.5%,86% 98%,80% 95%,74% 98.5%,68% 95%,62% 98%,56% 94.5%,50% 98%,44% 95%,38% 98.5%,32% 95%,26% 98%,20% 94.5%,14% 98%,8% 95%,3% 98%,0 95%)}
+.num{background:#FA5D19;color:#fff;font-weight:500;display:flex;align-items:center;justify-content:center}
+.tag{font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:#8a857d;font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;background:#fff;font-size:30px;font-weight:500;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.ill{position:absolute;right:28px;bottom:22px;font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:#b3ada4}
+.mono{font-family:"SF Mono",Menlo,monospace}
+.icon{width:120px;height:120px;border-radius:28px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(0,0,0,.06);overflow:hidden}
+.icon img{width:84px;height:84px;object-fit:contain}
+</style></head>
+<body><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+const S=document.getElementById('stage');
+const id=location.hash.slice(1);
+const L=n=>`logos/${n}`;
+const set=(el,o)=>{for(const k in o)el.style[k]=o[k];return el};
+const mk=(html,css={})=>{const d=document.createElement('div');d.className='abs';d.innerHTML=html;set(d,css);S.appendChild(d);return d};
+const pop=(t,t0,d=.35)=>back(prog(t,t0,t0+d));
+const show=(el,t,t0)=>{el.style.opacity=t>=t0?1:0};
+const hdr=txt=>mk(`<div class="hdr" style="position:static"><i></i>${txt}</div>`,{left:'64px',top:'110px'});
+
+const SC={};
+// number card + logo card
+function card(n,logo,label,name,header,tLogo=0.12){
+  // Kept inside the TikTok/Reels safe box: x 120-960, below y 250, and clear of the TikTok rail (x>780 from y 840).
+  S.dataset.fullShift=60;
+  mk(`<div class="hdr" style="position:static"><i></i>${header}</div>`,{left:'150px',top:'280px'});
+  const nc=mk(`<div class="num torn paper" style="width:250px;height:400px;font-size:250px;letter-spacing:-.04em">${n}</div>`,{left:'150px',top:'360px'});
+  const lc=mk(`<div class="paper torn" style="width:515px;height:400px;display:flex;flex-direction:column;justify-content:center;padding-left:48px;box-sizing:border-box">
+     <img src="${L(logo)}" style="width:116px;height:116px;object-fit:contain;margin-bottom:22px">
+     <div class="tag">${label}</div><div style="font-size:${name.length>8?66:80}px;font-weight:500;letter-spacing:-.02em;margin-top:6px">${name}</div></div>`,{left:'425px',top:'360px'});
+  return t=>{
+    const a=pop(t,0,.4), b=pop(t,tLogo,.42);
+    set(nc,{transform:`translateX(${(1-a)*-700}px) rotate(${-4+ (1-a)*-10}deg)`});
+    set(lc,{transform:`translateX(${(1-b)*800}px) rotate(${2.5+(1-b)*8}deg)`,opacity:t>=tLogo?1:0});
+  };
+}
+SC.card1=()=>card(1,'logo-orange.svg','MCP server','Firecrawl','Top 5 MCP servers');
+SC.card2=()=>card(2,'github-c.svg','MCP server','GitHub','Top 5 MCP servers');
+SC.card3=()=>card(3,'supabase-c.svg','MCP server','Supabase','Top 5 MCP servers');
+SC.card4=()=>card(4,'sentry-c.svg','MCP server','Sentry','Top 5 MCP servers');
+SC.card5=()=>card(5,'figma-c.svg','MCP server','Figma','Top 5 MCP servers',0.31);
+SC.pcard1=()=>card(1,'logo-orange.svg','Plugin','Firecrawl','Top 3 Claude plugins');
+SC.pcard2=()=>card(2,'gmail-c.svg','Plugin','Gmail','Top 3 Claude plugins');
+SC.pcard3=()=>card(3,'notion-c.svg','Plugin','Notion','Top 3 Claude plugins');
+
+// full-page wall: companies / jobs / tech
+SC.wall=()=>{
+  S.classList.add('full');
+  const h=hdr('Firecrawl Alexandria'); set(h,{top:'330px'});
+  const rows=[['Companies',0.45,[['predictleads.com.svg','PredictLeads'],['companyenrich.com.png','CompanyEnrich'],['apollo.io.png','Apollo']]],
+              ['Jobs',1.21,[['crustdata.com.png','Crustdata'],['sumble.com.png','Sumble'],['pi-blitz-api.ai.png','BlitzAPI']]],
+              ['Tech',1.99,[['logo-orange.svg','Developer Index'],['similarweb.com.png','Similarweb']]]];
+  const els=rows.map(([word,t0,icons],r)=>{
+    const y=470+r*450;
+    const w=mk(`<div style="font-size:120px;font-weight:500;letter-spacing:-.03em">${word}</div>`,{left:'70px',top:y+'px'});
+    const ic=icons.map(([f,nm],i)=>mk(`<div class="icon" style="width:190px;height:190px;border-radius:44px"><img src="${L(f)}" style="width:132px;height:132px"></div><div style="font-size:24px;text-align:center;margin-top:14px;color:#6d675f;width:190px">${nm}</div>`,{left:(70+i*230)+'px',top:(y+160)+'px'}));
+    return [w,ic,t0];
+  });
+  return t=>{
+    for(const [w,ic,t0] of els){const a=pop(t,t0,.3);show(w,t,t0);set(w,{transform:`translateY(${(1-a)*60}px)`});
+      ic.forEach((e,i)=>{const b=pop(t,t0+.08+i*.07,.32);show(e,t,t0+.08+i*.07);set(e,{transform:`scale(${.2+.8*b}) rotate(${(1-b)*-14}deg)`})});}
+  };
+};
+
+// padlocks: six official providers unlock on cue
+function locks(tu,header){
+  hdr(header);
+  const prov=[['apollo.io.png','Apollo'],['crustdata.com.png','Crustdata'],['similarweb.com.png','Similarweb'],['hunter.io.png','Hunter'],['fiscal.ai.png','Fiscal.ai'],['shopify.com.png','Shopify']];
+  const lockSvg=open=>`<svg width="64" height="74" viewBox="0 0 64 74"><path d="M16 34 V22 a16 16 0 0 1 32 0 ${open?'V14':'V34'}" fill="none" stroke="${open?'#FA5D19':'#2a2a2a'}" stroke-width="8" stroke-linecap="round"/><rect x="4" y="32" width="56" height="40" rx="10" fill="${open?'#FA5D19':'#2a2a2a'}"/></svg>`;
+  const els=prov.map(([f,nm],i)=>{
+    const x=80+(i%3)*320, y=200+Math.floor(i/3)*350;
+    const box=mk(`<div class="paper" style="width:280px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px"><img src="${L(f)}" style="width:110px;height:110px;object-fit:contain;border-radius:22px"><div style="font-size:30px;font-weight:500">${nm}</div></div>`,{left:x+'px',top:y+'px'});
+    const lk=mk(`<div class="lk">${lockSvg(false)}</div>`,{left:(x+190)+'px',top:(y-26)+'px'});
+    return [box,lk,i];
+  });
+  return t=>{
+    for(const [box,lk,i] of els){const a=pop(t,i*.06,.35);set(box,{transform:`scale(${.3+.7*a})`,opacity:Math.min(1,a*2),filter:t<tu+i*.07?'grayscale(1) opacity(.55)':'none'});
+      const open=t>=tu+i*.07; lk.innerHTML=lockSvg(open); const k=open?pop(t,tu+i*.07,.3):0; set(lk,{transform:`translateY(${-k*10}px) rotate(${k*12}deg) scale(${.3+.7*a})`});}
+  };
+}
+SC.lock1=()=>locks(0.91,'Private data sources');
+SC.lock2=()=>locks(2.53,'Private data sources');
+
+// Supabase: SQL runs, rows fill, auth + storage chips
+SC.sql=()=>{
+  hdr('Supabase · my-app');
+  const box=mk(`<div class="paper" style="width:940px;height:640px;overflow:hidden">
+    <div style="background:#1c1c1c;color:#e8e8e8;padding:30px 36px;font-size:34px" class="mono"><span style="color:#3FCF8E">sql›</span> <span id="q"></span><span id="cur">▍</span></div>
+    <table id="tb" style="border-collapse:collapse;width:100%;font-size:30px"></table></div>`,{left:'70px',top:'150px'});
+  const tb=box.querySelector('#tb'), q=box.querySelector('#q');
+  const rows=[['id','email','plan'],['1','ana@acme.co','pro'],['2','li@nova.io','pro'],['3','sam@kite.dev','pro'],['4','jo@orbit.app','pro']];
+  tb.innerHTML=rows.map((r,i)=>`<tr style="${i?'':'color:#8a857d;font-size:24px;letter-spacing:.1em;text-transform:uppercase'}">${r.map(c=>`<td style="padding:18px 36px;border-bottom:2px solid #eee">${c}</td>`).join('')}</tr>`).join('');
+  const trs=[...tb.querySelectorAll('tr')];
+  const c1=mk(`<div class="chip">🔐 Auth ✓</div>`,{left:'90px',top:'820px'});
+  const c2=mk(`<div class="chip">🗂 Storage ✓</div>`,{left:'330px',top:'820px'});
+  mk(`<div class="ill" style="position:static">Illustrative</div>`,{right:'28px',top:'920px'});
+  const txt="select * from users where plan = 'pro';";
+  return t=>{const a=pop(t,0,.35);set(box,{transform:`translateY(${(1-a)*80}px)`,opacity:Math.min(1,a*2)});
+    typed(q,txt,t,.3,.95); box.querySelector('#cur').style.opacity=(Math.floor(t*3)%2||t<.95)?1:0;
+    trs.forEach((r,i)=>{const k=prog(t,1.0+i*.12,1.2+i*.12);r.style.opacity=k;});
+    [[c1,1.32],[c2,2.87]].forEach(([c,t0])=>{const b=pop(t,t0,.3);show(c,t,t0);set(c,{transform:`scale(${.3+.7*b})`})});};
+};
+
+// Sentry: error -> stack trace -> fix -> FIXED
+SC.sentry=()=>{
+  hdr('Sentry · issue');
+  const err=mk(`<div class="paper" style="width:940px;padding:34px 40px;box-sizing:border-box;border-left:14px solid #e5322d">
+     <div style="font-size:26px;color:#e5322d;letter-spacing:.1em;text-transform:uppercase;font-weight:500">Unhandled error</div>
+     <div class="mono" style="font-size:36px;margin-top:14px">TypeError: Cannot read properties of undefined (reading 'total')</div>
+     <div id="st" class="mono" style="font-size:27px;color:#6d675f;margin-top:22px;line-height:1.55"></div></div>`,{left:'70px',top:'140px'});
+  const st=err.querySelector('#st');
+  const lines=['at getCartTotal (cart.ts:42:18)','at Checkout (Checkout.tsx:17:9)','at renderWithHooks (react-dom.js:1:2034)'];
+  const fix=mk(`<div class="paper mono" style="width:940px;padding:28px 40px;box-sizing:border-box;font-size:30px;line-height:1.6">
+     <div style="color:#8a857d;font-size:24px;letter-spacing:.1em;text-transform:uppercase;font-family:S">Claude · cart.ts</div>
+     <div style="background:#fde8e7;color:#b3261e">- return cart.items.total</div>
+     <div style="background:#e6f6ec;color:#1b7a3d">+ return cart?.items?.total ?? 0</div></div>`,{left:'70px',top:'580px'});
+  const ok=mk(`<div style="background:#1b9e4b;color:#fff;font-size:54px;font-weight:500;padding:18px 40px;border-radius:20px;transform:rotate(-6deg)">FIXED ✓</div>`,{left:'650px',top:'790px'});
+  mk(`<div class="ill" style="position:static">Illustrative</div>`,{right:'28px',top:'920px'});
+  return t=>{const a=pop(t,.67,.35);show(err,t,.67);set(err,{transform:`translateY(${(1-a)*60}px)`});
+    st.innerHTML=lines.filter((_,i)=>t>=2.11+i*.18).join('<br>');
+    const b=pop(t,3.63,.35);show(fix,t,3.63);set(fix,{transform:`translateY(${(1-b)*60}px)`});
+    const c=pop(t,4.45,.3);show(ok,t,4.45);set(ok,{transform:`rotate(-6deg) scale(${2-c})`});};
+};
+
+// Figma: frame -> code -> MATCHES
+SC.figma=()=>{
+  hdr('Figma → code');
+  const fr=mk(`<div class="paper" style="width:440px;height:620px;padding:26px;box-sizing:border-box">
+     <div class="tag" style="font-size:20px">Frame · Pricing card</div>
+     <div id="d" style="margin-top:22px;border:3px dashed #a259ff;border-radius:18px;height:500px;padding:34px;box-sizing:border-box">
+       <div id="d1" style="font-size:40px;font-weight:500">Pro</div>
+       <div id="d2" style="font-size:72px;font-weight:500;margin-top:10px">$20<span style="font-size:30px;color:#8a857d">/mo</span></div>
+       <div id="d3" style="margin-top:40px;background:#FA5D19;color:#fff;font-size:30px;text-align:center;padding:20px;border-radius:14px">Get started</div></div></div>`,{left:'70px',top:'150px'});
+  const code=mk(`<div class="mono" style="width:470px;height:620px;background:#1c1c1c;color:#e8e8e8;border-radius:26px;padding:30px;box-sizing:border-box;font-size:24px;line-height:1.6;white-space:pre" id="c"></div>`,{left:'540px',top:'150px'});
+  const ok=mk(`<div style="background:#1b9e4b;color:#fff;font-size:46px;font-weight:500;padding:16px 34px;border-radius:18px">MATCHES ✓</div>`,{left:'380px',top:'800px'});
+  mk(`<div class="ill" style="position:static">Illustrative</div>`,{right:'28px',top:'920px'});
+  const src=`<Card>\n  <h3>Pro</h3>\n  <Price>$20\n    <small>/mo</small>\n  </Price>\n  <Button color="#FA5D19">\n    Get started\n  </Button>\n</Card>`;
+  const d=['d1','d2','d3'].map(x=>fr.querySelector('#'+x));
+  return t=>{const a=pop(t,0,.35);set(fr,{transform:`translateY(${(1-a)*60}px)`,opacity:Math.min(1,a*2)});
+    d.forEach((e,i)=>{e.style.opacity=prog(t,1.6+i*.2,1.85+i*.2)});
+    const b=pop(t,3.9,.35);show(code,t,3.9);set(code,{transform:`translateX(${(1-b)*80}px)`});
+    code.firstChild.textContent=src.slice(0,Math.round(src.length*prog(t,4.29,5.2)));
+    const c=pop(t,5.37,.3);show(ok,t,5.37);set(ok,{transform:`scale(${.3+.7*c})`});};
+};
+
+// Why it beats web search
+SC.why=()=>{
+  hdr('Why it beats web search');
+  const cl=mk(`<div class="paper" style="width:260px;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><img src="${L('claude-c.svg')}" style="width:110px"><div style="font-size:34px;font-weight:500">Claude</div></div>`,{left:'740px',top:'230px'});
+  const src=[['apollo.io.png','Apollo'],['similarweb.com.png','Similarweb'],['shopify.com.png','Shopify']].map(([f,n],i)=>mk(`<div class="chip" style="font-size:32px"><img src="${L(f)}" style="width:52px;height:52px;border-radius:12px">${n}</div>`,{left:'70px',top:(170+i*130)+'px'}));
+  const svg=mk(`<svg width="1080" height="960"><g id="ln"></g></svg>`,{left:'0',top:'0'});
+  const g=svg.querySelector('#ln');
+  const ys=[210,340,470];
+  g.innerHTML=ys.map(y=>`<path d="M390 ${y} C 560 ${y}, 600 360, 740 360" fill="none" stroke="#FA5D19" stroke-width="6" stroke-dasharray="14 12" opacity=".8"/>`).join('')+ys.map((_,i)=>`<circle id="p${i}" r="12" fill="#FA5D19"/>`).join('');
+  const paths=[...g.querySelectorAll('path')];
+  const tag=mk(`<div style="background:#FA5D19;color:#fff;font-size:34px;font-weight:500;padding:14px 26px;border-radius:14px;letter-spacing:.06em">FROM THE SOURCE</div>`,{left:'560px',top:'520px'});
+  const ws=mk(`<div class="paper" style="width:940px;padding:34px 44px;box-sizing:border-box;display:flex;align-items:center;gap:24px;font-size:44px;color:#8a857d">🔍 Web search<span style="margin-left:auto;font-size:32px;letter-spacing:.1em">LIMITED</span></div>`,{left:'70px',top:'690px'});
+  return t=>{const a=pop(t,0,.35);set(cl,{transform:`scale(${.3+.7*a})`,opacity:Math.min(1,a*2)});
+    src.forEach((e,i)=>{const b=pop(t,.1+i*.1,.3);set(e,{transform:`translateX(${(1-b)*-300}px)`,opacity:Math.min(1,b*2)})});
+    g.style.opacity=t>.5?1:0;
+    paths.forEach((p,i)=>{const L0=p.getTotalLength();const k=((t-.6-i*.25)%1.1+1.1)%1.1/1.1;const pt=p.getPointAtLength(L0*k);const c=g.querySelector('#p'+i);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.style.opacity=t>.6+i*.25?1:0;});
+    const c=pop(t,2.3,.3);show(tag,t,2.3);set(tag,{transform:`scale(${.3+.7*c})`});
+    const d=pop(t,3.0,.3);show(ws,t,3.0);set(ws,{transform:`translateY(${(1-d)*60}px)`,filter:'grayscale(1)'});};
+};
+
+// Gmail draft -> send -> CHECK FIRST
+SC.draft=()=>{
+  hdr('Gmail · draft');
+  const box=mk(`<div class="paper" style="width:940px;height:600px;padding:34px 40px;box-sizing:border-box;font-size:30px">
+     <div style="color:#8a857d;border-bottom:2px solid #eee;padding-bottom:14px">To: <b style="color:#151515;font-weight:500">Maya Chen</b></div>
+     <div style="color:#8a857d;border-bottom:2px solid #eee;padding:14px 0">Re: <span style="color:#151515">Q3 launch timeline</span></div>
+     <div id="b" style="padding-top:22px;line-height:1.5;height:280px"></div>
+     <div id="send" style="display:inline-block;background:#0b57d0;color:#fff;padding:16px 40px;border-radius:999px;font-weight:500">Send</div></div>`,{left:'70px',top:'150px'});
+  const b=box.querySelector('#b'), send=box.querySelector('#send');
+  const stamp=mk(`<div style="border:8px solid #e5322d;color:#e5322d;font-size:64px;font-weight:500;padding:8px 34px;border-radius:18px;background:rgba(255,255,255,.85)">✋ CHECK FIRST</div>`,{left:'390px',top:'560px'});
+  mk(`<div class="ill" style="position:static">Illustrative</div>`,{right:'28px',top:'920px'});
+  const txt="Hi Maya, thanks for the summary. Friday works for the launch review. I'll send the final deck by Thursday.";
+  return t=>{const a=pop(t,0,.35);set(box,{transform:`translateY(${(1-a)*60}px)`,opacity:Math.min(1,a*2)});
+    typed(b,txt,t,.06,2.2);
+    const s=t>=.9&&t<1.3?1.08:1; set(send,{transform:`scale(${s})`,boxShadow:t>=.9?'0 0 0 8px rgba(11,87,208,.18)':'none'});
+    const c=pop(t,3.21,.3);show(stamp,t,3.21);set(stamp,{transform:`rotate(-7deg) scale(${2-c})`});};
+};
+
+// Notion: chat -> page -> research block
+SC.notion=()=>{
+  hdr('Notion');
+  const chat=mk(`<div style="display:flex;flex-direction:column;gap:20px;width:940px">
+     <div class="paper" style="align-self:flex-end;background:#151515;color:#fff;padding:24px 30px;font-size:30px;border-radius:26px 26px 6px 26px">Save this research to Notion</div>
+     <div class="paper" style="padding:24px 30px;font-size:30px;border-radius:26px 26px 26px 6px;display:flex;align-items:center;gap:16px"><img src="${L('claude-c.svg')}" style="width:44px">Creating a page…</div></div>`,{left:'70px',top:'180px'});
+  const page=mk(`<div class="paper" style="width:940px;height:700px;padding:44px 56px;box-sizing:border-box">
+     <img src="${L('notion-c.svg')}" style="width:58px">
+     <div style="font-size:58px;font-weight:500;margin-top:18px">Competitor research</div>
+     <div style="font-size:24px;color:#8a857d;margin-top:8px">Created by Claude · just now</div>
+     <div id="rows" style="margin-top:34px;font-size:29px;line-height:1.5"></div></div>`,{left:'70px',top:'140px'});
+  const rows=page.querySelector('#rows');
+  const data=[['Acme raised a $40M Series B','Apollo'],['Traffic up 18% this quarter','Similarweb'],['Hiring 12 engineers','Crustdata']];
+  mk(`<div class="ill" style="position:static">Illustrative</div>`,{right:'28px',top:'920px'});
+  return t=>{const a=pop(t,0,.35);const out=prog(t,1.45,1.7);set(chat,{opacity:Math.min(1,a*2)*(1-out),transform:`translateY(${(1-a)*60-out*80}px)`});
+    const b=pop(t,1.62,.4);show(page,t,1.62);set(page,{transform:`scale(${.85+.15*b})`,opacity:Math.min(1,b*1.5)});
+    rows.innerHTML=data.filter((_,i)=>t>=4.08+i*.25).map(([s,p])=>`<div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:2px solid #f0eee9">• ${s}<span class="chip" style="margin-left:auto;font-size:22px;padding:6px 16px;background:#fdeee6;color:#c2410c;box-shadow:none">${p}</span></div>`).join('');};
+};
+
+const [name,mode]=id.split('-');
+const fn=SC[name]();
+if(mode==='full'){S.classList.add('full');const sh=+(S.dataset.fullShift||480);for(const el of S.children)el.style.top=(parseFloat(el.style.top)+sh)+'px';}
+window.__frame=t=>fn(t);
+fn(0);
+</script></body></html>
