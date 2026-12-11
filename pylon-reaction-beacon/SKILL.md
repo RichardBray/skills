@@ -7,7 +7,7 @@ description: Make a vertical Pylon reaction video (the traffic-cone mascot tests
 
 A Pylon reaction video is ~60 s, 1080x1920: the original creator makes a claim, Pylon (deadpan, smug, unimpressed) says "fine, let's test it", replicates the steps on screen, reacts to the results with a gag, names the catch honestly, and scores it "N out of 5", then "What should I test next?". Firecrawl shows up where it naturally helps replicate the steps. One video = one folder in `~/fc/videos/faceless/video-NN-<slug>/` with `BRIEF.md` (if Richard wrote one), `PLAN.md`, `research/`, `vo/`, `rec/`, `anim/`, `build/`.
 
-Worked examples: `references/video-02.md` (Claude, work emails) and `references/video-03.md` (ChatGPT, job search, no-speech creator) and `references/video-04.md` (local app tested with Claude Code in WezTerm, AeroSpace, licence catch) (timeline, SFX ids, mask boxes, what Richard changed). Read them before planning.
+Worked examples: `references/video-02.md` (Claude, work emails) and `references/video-03.md` (ChatGPT, job search, no-speech creator) , `references/video-04.md` (local app tested with Claude Code in WezTerm, AeroSpace, licence catch) and `references/video-05.md` (YouTube Short, Claude Code plugin on camera, repo hooks) (timeline, SFX ids, mask boxes, what Richard changed). Read them before planning.
 
 ## Standing rules (Richard's)
 
