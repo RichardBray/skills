@@ -12,6 +12,7 @@ A collection of AI agent skills for content creation and developer tooling. Comp
 | Short Edit | `/short-edit` | Edit a recorded talking-head short: 1.2x speed-up, green-screen paper-cutout animation, phrase captions with logo pops, Shorts title research, descriptions and thumbnails |
 | Short Edit (Beacon) | `/short-edit-beacon` | Dress a short inside a Beacon project: rough cut, half/full-screen camera with punch-ins, 400px screenshots with highlighter wipes, motion graphics, B-roll, real logos, middle captions, Auphonic |
 | Avatar Short (Beacon) | `/avatar-short-beacon` | A "top N" list Short presented by a HeyGen photo avatar lip-synced to recorded narration: eye-contact render settings, avatar only when needed, full-page graphics and real website scrolls, layered-text intro with a cut-out avatar, house grade, music, SFX, 1.2x export |
+| Pylon Reaction (Beacon) | `/pylon-reaction-beacon` | A ping.with.me-style reaction Short: Pylon the traffic cone tests a creator's reel claim, replicates the steps on screen, blurs real names and emails, reacts with full-screen gags and scores it out of 5 |
 | Title Score | `/title-score` | Score a YouTube title 0-100 with a vidIQ-style heuristic breakdown |
 | Title Research | `/title-research` | Mine real top-performing YouTube titles for a topic, then generate and rank candidates |
 | Video Script | `/video-script` | Write and check a YouTube script from the channel's retention data and the lessons from past scripts (needs the firecrawl-data repo) |
