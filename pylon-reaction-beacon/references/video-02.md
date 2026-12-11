@@ -28,7 +28,7 @@ Every Pylon entry gets a pop.
 
 ## Epidemic SFX ids (via Beacon `sfx_addMany`)
 
-- pop `5c5c3085-0e0b-4c29-bba3-c8779dc6daa9` "Cartoon, Pop, Small Lid" (volume 0.35)
+- (retired, do not use) pop `5c5c3085-0e0b-4c29-bba3-c8779dc6daa9` "Cartoon, Pop, Small Lid" (volume 0.35)
 - whoosh `35e5d4a6-38e2-4aeb-8540-e415b3e85b83` "Swooshes, Whoosh, Hard, Impact, Short" (0.3)
 - boing `f9330eb0-2dbb-4f37-9fd1-d9e5e27d4fa3` "Cartoon, Boing, Cartoon Comic Expressions, Boing", trimmed to 1.3 s (0.3)
 - fall `d854c744-8f52-44d4-a418-d47a571d9169` "Cartoon, Impact, Fall, Slide Whistle, Descend, Impact" (0.3)

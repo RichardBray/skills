@@ -37,7 +37,7 @@ Worked examples: `references/video-02.md` (Claude, work emails) and `references/
 - A `rectangle` callout draws no text; a `text` callout has no fill. Fictional label = opaque rectangle + text callout (`build_template.js` `label()`).
 - `timeline_insertSpace` splits any clip crossing the point (e.g. a whoosh): re-add it whole after.
 - `media_replace` swaps a fixed file in place, keeping clip timing.
-- SFX: `sfx_search` / `sfx_addMany` use Richard's Epidemic key through Beacon; set volume 0.3-0.35, trim long ones.
+- SFX: **no pop sounds** (Richard, 11 Dec: overused on videos 02-04; no "Cartoon, Pop" ids, no `sfx_popIns`). Peeks come in silent or with a soft whoosh. `sfx_search` / `sfx_addMany` use Richard's Epidemic key through Beacon; set volume 0.3-0.35, trim long ones.
 - Loudness target -14 (`project_settings_set`), export lands around -14.7 LUFS.
 
 ## Workflow
