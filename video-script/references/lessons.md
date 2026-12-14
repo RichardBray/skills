@@ -52,3 +52,16 @@ What the user has corrected or approved while writing scripts. Read this before 
 - **Check caches before claiming something is instant.** Look before writing "it's cached" (for example, list the KV keys). [adfinder]
 - **Optional "Build time" block** from session timestamps, worded so it stays accurate ("about two hours to the first working version", not "under an hour"). [adfinder]
 - **Avoid list:** claims the product can't back up (TikTok ads when it shows TikTok creator posts, leads or sales from ads), naming the AI model when the product doesn't show it, and brands that have no data for a given demo. [adfinder]
+
+## What the published videos show (Dec 2026)
+
+Checked against the transcripts of the three newest long videos on the channel: a4MHEFD5VNI (CLAUDE.md rules, Dec 14, 6:17), gqPI0IFijuQ (Firecrawl Local, Dec 10, 5:29, about 33K views, the best performer), GAOr9ZFvUe8 (Hacker Tube, Dec 8, 7:00). Rules in SKILL.md were updated from these.
+
+- **Hooks pay off in the first sentence.** Local: "you can now scrape, crawl and map entire websites from your own machine for free", then "but wait, if it's free ... why would anybody still pay", then a roadmap line, all inside 0:30. The other two open on a surprising specific result (an 80% prompt cut that didn't hurt, a person who built his own site) and pivot to "anyone can" or "three things you should do" within 30 seconds.
+- **Exp starts "but first, what exactly is ...".** Local: 0:15 to 1:27, then setup. CLAUDE.md video: 0:30 to 2:31 because the research itself needed explaining; that is the long end.
+- **Demos are prompts with a proof beat.** Local: typed prompt, then "I can prove this by logging into my dashboard" to show zero credits used. Hacker Tube: same prompt with and without Firecrawl, side by side. CLAUDE.md video: each rule variant run on the same task, his own percentages next to the source's, with an honest reason for the gap.
+- **The favourite use case gets the biggest block and is announced.** Local: "the use case I'm most excited about" at 3:08, an always-on agent on a home server, about 40% of the video.
+- **A catch is teased at about 1:13 and paid off at about 4:04, and becomes the sign-up moment** (search needs the cloud, so sign up for the free account, then the code).
+- **Firecrawl Alexandria lands in the last 15 to 25% of all three, with a built example** (a viral-hooks platform, AdFinder, Hacker Tube sites). It is described as a library of data from providers; the counts differ per video, so recheck them.
+- **Code and CTA:** the 1,000 extra credits code is spoken in all three, once, at the sign-up moment or the very end. No like, subscribe or comment asks anywhere. Two of three end on "check out the next video".
+- **Length:** 5:29, 6:17 and 7:00 finished. The old "4 to 6 minutes" and "500 extra credits" lines in SKILL.md were out of date.
