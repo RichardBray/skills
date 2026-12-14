@@ -32,16 +32,31 @@ If the topic hasn't been researched yet, gather primary sources first: the repo,
 Create `$VIDEOS_DIR/<short-slug>/script.md`, or edit the existing one, in this shape:
 
 - **Several `# ` title options at the top.** Pitch through a hook (money, free, a pain, a surprising number), never "Feature X explained".
-- **`## Intro`:**
-  - The first two spoken lines carry the hook: the viewer's problem, or a specific surprising fact with a real number.
+- **`## Intro`** (15 to 35 seconds, 6 to 12 lines):
+  - Line 1 is the viewer benefit said plainly ("you can now ...") or one surprising, specific result with a real number ("X cut 80% of Y and it didn't get worse"). The payoff comes in the first sentence, not after a setup.
+  - Next, the "but wait" question the viewer would ask, then one roadmap line saying what the video covers ("I'll go through the differences, how to set it up, and when to use each").
+  - If there is a catch, name it early and promise it later ("there is a catch, which I'll go through later in this video"), then pay it off.
+  - A news story about a person or company can be line 1 only when it is a surprising specific result and the next lines turn to what the viewer can do with it. Frame the video as helping the viewer do or choose something, not as testing whether a claim is true.
   - If the user wants a particular first line (for example "this is X"), keep it and put the hard number in the very next line.
   - Never open by recapping news ("X was just released", "topping the benchmarks", "people are sharing demos", "the official X is now available").
-- **`## Exp`:** the explanation, kept short. Its first line names the product.
+- **`## Exp`:** the explanation, kept short (about 1 to 2 minutes). It opens "but first, what exactly is X?" and answers in one plain sentence that names the product ("it's a single rust binary that ..."). Then:
+  - say how it used to be and what is different now ("you'd have to set up docker, a database and a queue, but this doesn't need any of that");
+  - pre-empt what viewers already think ("now I know what you're thinking, but this is different");
+  - say official numbers once, plainly, and tie each to a use case straight away.
 - **`## Build your own`** (build videos only): one numbered step per tutorial branch, written from the real code.
-- **`## Demo`:** worked demos as numbered `### 1.`, `### 2.` subsections, or one live build. Leave results as placeholders like `[results]`; never invent them.
+- **`## Demo`:** worked demos as numbered `### 1.`, `### 2.` subsections, or one live build. Leave results as placeholders like `[results: ...]`; never invent them.
+  - Demos are prompts typed into the agent (Claude Code first), not raw terminal benchmarks. Show the exact prompt, then react and prove it: a dashboard showing zero credits used, a side by side against the same agent without the tool, or the real numbers from a set of runs. Each demo ends on a proof beat.
+  - Announce the use case the user is most excited about ("the use case I'm most excited about is ...") and give it the most time, up to about 40% of the spoken words.
+  - Report real numbers even when they differ from the source's, with a one-line honest reason ("mine was smaller, and my prompts were more vague").
+  - Turn a limitation into the sign-up moment ("this only works because it used the cloud, so sign up for a free account") instead of a warning.
   - Every demo must be something the user can run: a live site, a repo or branch, or an exact prompt in a named tool. Before writing one, find it (`$VIDEOS_DIR/<slug>/demo`, a tutorial repo, a deployed URL) or ask the user what they'll show. If it doesn't exist yet, say so and offer to build it rather than scripting around it.
   - Run each demo once, or read its code, so the steps, button names and example inputs in the script match what's on screen.
-- **`## Outro`:** includes the 500 extra credits line.
+- **Firecrawl Alexandria and the CTA** (last quarter of the video, or inside the demo where the topic exposes a weakness):
+  - Say "Firecrawl Alexandria" in full and sell it on breadth with concrete examples (jobs, people and company data, public records, social media, finance, flights): a library of data from many providers, not a scraper. Check the current provider and tool counts before scripting; earlier videos said 500 providers, later ones "over a thousand providers" and "over 6,000 tools".
+  - Show something built on it ("take a look at this") rather than only listing categories.
+  - Then the sign-up line and the exclusive code for 1,000 extra credits (older scripts said 500), with the URL spoken as written in the script (firecrawl.dev/plugins when the video adds Firecrawl to an agent).
+  - Do not add a like, subscribe or comments ask, and no long recap. None of the recent long videos has one.
+- **`## Outro`** is optional and short (last 20 to 30 seconds): the Alexandria pitch and code if they are not already covered above, then one line pointing to the next video ("check out the next video") or widening the idea. The last demo can carry the CTA instead.
 - **`## Notes`:**
   - for anything demoed or built on camera, "Recording the build" and "Recording the demo" blocks: how to run it, which examples are cached, per-demo gotchas and what to re-check on the day;
   - caveats to say on camera;
@@ -49,7 +64,9 @@ Create `$VIDEOS_DIR/<short-slug>/script.md`, or edit the existing one, in this s
   - key numbers with sources;
   - every source URL, Hacker News threads and X posts.
 
-Voice: short spoken lines, mostly lowercase, one idea per line, `[url]` and `[show ...]` cues for what's on screen. Match the recent scripts, not a polished blog tone.
+Voice: short spoken lines, mostly lowercase, one idea per line, `[url]` and `[show ...]` cues for what's on screen. Chatty linking words ("so", "well", "but first", "anyway"), confident statements made once, no hype words. Match the recent scripts, not a polished blog tone.
+
+Length: write about 750 to 850 spoken words (strip cues, headers and bracketed text before counting). He riffs on camera, so the finished video runs about 1.4x longer: the last three long videos ran 5:30 to 7:00 (about 1,200 to 1,500 spoken words). Plan for a 5 to 7 minute finished video, not a strict 4 to 6.
 
 ## Checking
 
