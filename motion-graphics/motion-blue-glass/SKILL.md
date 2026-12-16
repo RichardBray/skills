@@ -1,6 +1,6 @@
 ---
 name: motion-blue-glass
-description: Flashy 2.5D "blue glass" motion graphics for vertical Shorts - a deep-blue field (royal or near-black "night"), dark app cards receding in depth with a trucking camera and real depth of field, frosted-glass stat cards that count up, glossy white app-icon squircles sliding in with "+" between, glass timer rings, giant numerals, walls of floating screens, typed command cards. HTML/CSS with a hand-rolled perspective camera, rendered frame-exact to HEVC for Beacon. Also covers the style's hard-cut transitions, minimal on-screen text, the film look to grade it with, and the music to pair it with. Use when the user wants "the blue motion graphics", glassy/Apple-keynote-style tech graphics, or to restyle a Short's graphics in this look. For a cinematic 3D intro use motion-3d-diorama; for flat colourful 2D UI use motion-2d-pop.
+description: Flashy 2.5D "blue glass" motion graphics for vertical Shorts - a deep-blue field (royal or near-black "night"), dark app cards receding in depth with a trucking camera and real depth of field, frosted-glass stat cards that count up, glossy white app-icon squircles sliding in with "+" between, glass timer rings, giant numerals, walls of floating screens, typed command cards. HTML/CSS with a hand-rolled perspective camera, rendered frame-exact to HEVC for Beacon. Also covers the style's hard-cut transitions, minimal on-screen text, the film look to grade it with, and the sound effects for its cuts and landings. Use when the user wants "the blue motion graphics", glassy/Apple-keynote-style tech graphics, or to restyle a Short's graphics in this look. For a cinematic 3D intro use motion-3d-diorama; for flat colourful 2D UI use motion-2d-pop.
 ---
 
 # motion-blue-glass
@@ -66,10 +66,26 @@ splitTone 0.2, shadowHue 220, highlightHue 210, highlightStrength 0.6
 
 Not the avatar's warm house grade: that one turns the blue field teal-green.
 
+## Sound effects
+
+Measured at the reference cuts (onset strength on the music-only stem): reel 1 has a short, soft, low-mid whoosh at nearly every cut, peaking 0.1–0.3 s before it; reel 2 almost none. Neither uses booms. So: a quiet whoosh into each graphic cut, plus a soft UI pop where a key thing lands. The fc-local set (approved 2026-12-16):
+
+| Effect (Epidemic) | id | length | peak at | use |
+|---|---|---|---|---|
+| Designed, Whoosh, Soft Resonant | 3eb43b90-168b-404b-b6c2-28c69e53754b | 0.58 s | 0.31 s | whoosh into a cut |
+| Swooshes, Whoosh, Short, Deep Reversed, Dry | 14f0f3a4-cc2b-4d8b-b453-49fd070c591d | 0.88 s | 0.49 s | whoosh into a cut (swells, alternate with the one above) |
+| User Interface, Click, Pops, Glass, UI, Pops | 9da883ac-6b03-4df0-b8e6-cd85c7c926a5 | 0.66 s | 0.62 s | a glass card, stat or hero icon landing |
+| User Interface, Click, UI Buttons, Bubbly, Select | 7cce069c-4a3a-4746-b5c8-94a653fab587 | 0.20 s | 0.06 s | small icons, badges, pills popping in |
+| User Interface, Alert, Pops, Dull, Swallow, Pops | 3ff28fbf-c2a8-4de2-8917-e5522f31301b | 0.28 s | 0.05 s | a strike-through, something switching off |
+| Computers, Keyboard & Mouse, Keyboard, Small, Bluetooth, Typing, Short, Key Presses 01 | 0a6c168c-0bf2-4fe0-9bd2-ff7afd0b74af | 1.08 s | 0.42 s | text typing itself |
+
+Rules (placing them in Beacon):
+- **Start = moment − peak.** Each effect's loudest point must hit the frame: a whoosh peaks about 0.12 s *before* the cut it leads into, a pop peaks *on* the landing frame (the time you set in `scenes.js`), typing starts as the characters start.
+- **Volumes 13–25 %**: whooshes 0.15, pops 0.2–0.22, typing 0.15 (`props.audio.volume`; a clip_add needs the whole audio group: `{volume, gain: 1, normalize: false, muted: false}` and `media: {stream: 0}`).
+- **Two tracks** ("SFX whoosh", "SFX UI"); effects that overlap go on separate tracks.
+- **Sparing**: the user cut more than half of one early pass. Whooshes into graphic cuts are what the reference does; if it feels busy, thin the pops first, never stack two effects on one moment, and skip a whoosh between two beats that share a layout.
+- Download with `DownloadSoundEffect` (WAV), save as `media/audio/<Name> (Epidemic Sound).wav`, `media_import`, then add every cue in one `script` call (one undo step).
+
 ## Music
 
-Both reels run music under the voice (separated with Demucs and measured with librosa in the scratchpad's `ref-blue/`):
-- Reel 1: **~123 BPM, drum-led groove** (81 % of the energy percussive), D, a deep sub-bass, minimal tech-house/minimal-techno feel, quiet and steady with no drops.
-- Reel 2: a **soft, bass-heavy ambient electronic pad** (mostly sustained, 21 % percussive), F#, chill/future-bass mood.
-- Closest Epidemic tracks by measured profile: **"Tundra" by Twelwe** (minimal techno, 120 BPM) for reel 1, and **"Caracal" by Leah Ryder** (chillwave/electro, 80 BPM) for reel 2. Search `SearchRecordings` with "minimal techno groove" or "minimal deep house" at BPM 118–128, or "ambient chill electronic sub bass" at 70–82, no vocals. Downloading costs money: ask the user first.
-- Mix it low under the narration (the avatar skill's 0.075 volume), one track for the whole Short.
+Music runs under the whole video, so it lives in the video skill, not here: see `avatar-short-beacon` §10, "Music that pairs with the blue-glass look".

@@ -45,3 +45,23 @@ strength 1, exposure 0.02, warmth 0.05, tint 0, fade 0, contrast 1.1, saturation
 grain 0.07, grainSize 0.6, halation 0.2, halationSize 6, vignette 0.2,
 splitTone 0.12, shadowHue 230, highlightHue 30, highlightStrength 0.5
 ```
+
+## Sound effects
+
+The 2D reels pop: a bubbly click on each tile, badge or avatar landing (staggered pops can share one click every 2–3 items rather than one each), key presses while a prompt types, a dull pop when a toggle flips off or something is struck out, a glass pop for the one big landing of a beat, and a soft whoosh into a backdrop change. Same library and rules as `motion-blue-glass` (its "Sound effects" section has the Epidemic ids and each effect's peak offset):
+
+| Effect (Epidemic) | id | length | peak at | use |
+|---|---|---|---|---|
+| Designed, Whoosh, Soft Resonant | 3eb43b90-168b-404b-b6c2-28c69e53754b | 0.58 s | 0.31 s | whoosh into a cut |
+| Swooshes, Whoosh, Short, Deep Reversed, Dry | 14f0f3a4-cc2b-4d8b-b453-49fd070c591d | 0.88 s | 0.49 s | whoosh into a cut (swells, alternate with the one above) |
+| User Interface, Click, Pops, Glass, UI, Pops | 9da883ac-6b03-4df0-b8e6-cd85c7c926a5 | 0.66 s | 0.62 s | a glass card, stat or hero icon landing |
+| User Interface, Click, UI Buttons, Bubbly, Select | 7cce069c-4a3a-4746-b5c8-94a653fab587 | 0.20 s | 0.06 s | small icons, badges, pills popping in |
+| User Interface, Alert, Pops, Dull, Swallow, Pops | 3ff28fbf-c2a8-4de2-8917-e5522f31301b | 0.28 s | 0.05 s | a strike-through, something switching off |
+| Computers, Keyboard & Mouse, Keyboard, Small, Bluetooth, Typing, Short, Key Presses 01 | 0a6c168c-0bf2-4fe0-9bd2-ff7afd0b74af | 1.08 s | 0.42 s | text typing itself |
+
+Rules (placing them in Beacon):
+- **Start = moment − peak.** Each effect's loudest point must hit the frame: a whoosh peaks about 0.12 s *before* the cut it leads into, a pop peaks *on* the landing frame (the time you set in `scenes.js`), typing starts as the characters start.
+- **Volumes 13–25 %**: whooshes 0.15, pops 0.2–0.22, typing 0.15 (`props.audio.volume`; a clip_add needs the whole audio group: `{volume, gain: 1, normalize: false, muted: false}` and `media: {stream: 0}`).
+- **Two tracks** ("SFX whoosh", "SFX UI"); effects that overlap go on separate tracks.
+- **Sparing**: the user cut more than half of one early pass. Whooshes into graphic cuts are what the reference does; if it feels busy, thin the pops first, never stack two effects on one moment, and skip a whoosh between two beats that share a layout.
+- Download with `DownloadSoundEffect` (WAV), save as `media/audio/<Name> (Epidemic Sound).wav`, `media_import`, then add every cue in one `script` call (one undo step).

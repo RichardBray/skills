@@ -71,6 +71,10 @@ splitTone 0.18, shadowHue 210, highlightHue 35, highlightStrength 0.6
 
 Keep the in-render grade pass light when this is on, or grain and vignette double up.
 
+## Sound effects
+
+The approved intro used three Epidemic effects at 25 % (the user's level for impacts): "Boom Low Hit" on the first hard beat (the cost line), "Whoosh Air Short" peaking just before the freeze-and-whip, and "Glitch Impact Thud" on the punch-glitch out of the 3D. Booms and thuds suit the 3D world's weight; keep UI pops for the 2D/glass sections. Place each so its peak lands on the frame (start = moment − peak) and keep it to three or four effects across an intro.
+
 ## Related
 
 `motion-blue-glass` (glassy blue 2.5D, hard cuts, its music notes) and `motion-2d-pop` (flat colourful UI with a pixel mascot) cover the rest of a video's graphics.
