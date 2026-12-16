@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:S;src:url(SuisseIntl-400.woff2);font-weight:400}
+@font-face{font-family:S;src:url(SuisseIntl-500.woff2);font-weight:500 800}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b0603;font-family:S}
+#gl,#ui{position:absolute;inset:0}
+#ui{pointer-events:none}
+.streak{position:absolute;left:-200px;width:1500px;height:3px;border-radius:3px;mix-blend-mode:screen;
+  background:linear-gradient(90deg,transparent,rgba(255,190,120,.0) 20%,rgba(255,200,140,.9) 50%,rgba(255,190,120,0) 80%,transparent);filter:blur(1.5px);box-shadow:0 0 18px rgba(255,170,90,.8)}
+.title{position:absolute;left:0;right:0;bottom:1080px;text-align:center;display:none}
+.ln{display:block;font-weight:500;letter-spacing:-.02em;line-height:1.04}
+.ln.a{font-size:96px;color:#fbe3c0;text-shadow:0 4px 26px rgba(255,150,60,.45)}
+.ln.a .l{background:linear-gradient(180deg,#fff6e6 15%,#efbf7e 95%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.ln.b{font-size:84px}
+.ln .l{display:inline-block;white-space:pre}
+.or{color:#ffab5e;text-shadow:0 0 26px rgba(255,120,40,.55)}
+.rd{color:#ff6a58;text-shadow:0 0 26px rgba(255,60,40,.6)}
+.gr{color:#86f29c;text-shadow:0 0 26px rgba(80,255,120,.5)}
+.chip{position:absolute;left:540px;top:400px;height:92px;border-radius:46px;display:none;align-items:center;overflow:hidden;
+  background:rgba(26,16,9,.82);border:2.5px solid;box-sizing:border-box;transform-origin:center;backdrop-filter:blur(6px)}
+.chip .ic{flex:none;width:68px;height:68px;margin-left:10px;border-radius:34px;display:flex;align-items:center;justify-content:center;font-size:38px;background:rgba(255,255,255,.06)}
+.chip .body{margin-left:18px;white-space:nowrap}
+.chip .lb{font-size:36px;color:#fbe9cf;font-weight:500;line-height:1.1}
+.chip .sub{font-size:29px;line-height:1.15}
+.c-or{border-color:#ff8a3a;box-shadow:0 0 34px rgba(255,120,40,.55),inset 0 0 18px rgba(255,120,40,.15)} .c-or .sub{color:#ffab5e}
+.c-rd{border-color:#ff5a48;box-shadow:0 0 34px rgba(255,60,40,.6),inset 0 0 18px rgba(255,60,40,.15)} .c-rd .sub{color:#ff7a68}
+.c-gr{border-color:#6fe08a;box-shadow:0 0 34px rgba(80,255,120,.5),inset 0 0 18px rgba(80,255,120,.15)} .c-gr .sub{color:#86f29c}
+</style></head><body>
+<div id="gl"></div>
+<div id="ui">
+  <div class="streak" style="top:210px"></div>
+  <div class="streak" style="top:640px;width:1300px"></div>
+
+  <div class="title" data-a="0.1" data-b="2.85"><span class="ln a" data-at="0.12">Scraping the web</span><span class="ln b or" data-at="0.95">with AI</span></div>
+  <div class="title" data-a="3.05" data-b="4.2"><span class="ln a" data-at="3.08">Costs loads</span><span class="ln b rd" data-at="3.42">of money</span></div>
+  <div class="title" data-a="5.4" data-b="7.1"><span class="ln a" data-at="5.45">Entire websites</span><span class="ln b gr" data-at="6.55">on your laptop</span></div>
+
+  <div class="chip c-or" data-a="1.55" data-b="2.95" data-w="470"><div class="ic">🔥</div><div class="body"><div class="lb">AI scraper</div><div class="sub">Scraping… <span id="n1">1</span> pages</div></div></div>
+  <div class="chip c-rd" data-a="3.15" data-b="4.2" data-w="520"><div class="ic">💸</div><div class="body"><div class="lb">Cloud credits</div><div class="sub"><span id="n2">0</span> credits used</div></div></div>
+  <div class="chip c-gr" data-a="6.15" data-b="7.1" data-w="560"><div class="ic">✅</div><div class="body"><div class="lb">Firecrawl Local</div><div class="sub">Runs locally · no cloud</div></div></div>
+</div>
+<script src="bundle.js"></script>
+</body></html>

@@ -52,6 +52,8 @@ The user's direction: "show the avatar only when necessary", filled "tastefully"
 
 ## 4. Cards and motion graphics
 
+For heavy-3D cinematic graphics (a reference-reel look: one gold-and-neon 3D world, bloom, depth of field), use the `motion-3d-diorama` skill; it was approved as this kind of Short's intro on fc-local.
+
 `scripts/scenes.html` is the graphics page from the approved project (beige paper look, Suisse Intl, Firecrawl orange `#FA5D19`). Copy it, `lib.js`, `logos/` and the fonts into the new project's `media/gfx/` (the fonts and logos are in the approved project's `media/gfx/logos`), edit the scenes, and render with `scripts/render.sh <gfx-dir> <scene> <seconds> <half|full>`, one at a time.
 
 - **Numbered cards** (`card(n, logo, label, name, header, tLogo)`): the number slams in from the left, the name card from the right `tLogo` seconds later. Set `tLogo` so the name lands as it's said (the user flagged a card arriving a second late). Cards sit inside the TikTok/Reels safe box (x 120-960, below y 250, clear of the TikTok rail x > 780 from y 840); `-full` renders shift them down 60 px.
