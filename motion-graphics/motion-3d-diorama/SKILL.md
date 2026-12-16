@@ -31,7 +31,7 @@ The user asks for the plan first. Get word times with `transcript_get` (format `
 
 ## 3. Build (template/)
 
-`template/src.js` is the scene (bundled to `bundle.js`), `template/index.html` the titles, chips and streaks over it. Copy the folder to `<project>/media/gfx3d/`.
+`template/src.js` is the scene (bundled to `bundle.js`), `template/index.html` the chips and streaks over it (its `.title` element is still there for the one title a section may need; the fc-local titles were stripped for minimal text). Copy the folder to `<project>/media/gfx3d/`.
 
 - **Deterministic**: `window.__frame(t)` sets everything from `t` (timeline seconds); no clocks, no random per frame (seed arrays once). A frozen stretch uses `tt = t < freeze ? t : (t < resume ? freeze : t)`.
 - **Look recipe** (keep these): ACES tone mapping exposure 1.15, background `#0b0603`, `FogExp2(0x160b05, .038)`, `RoomEnvironment` at intensity .28 for metal reflections, gold `MeshStandardMaterial` (`0xc98a3c`, metalness .9, roughness .3), warm key spotlight with shadows, pendant bulbs with point lights, reflective dark floor plus a faint grid, 600 additive dust points.

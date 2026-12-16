@@ -30,13 +30,21 @@ Built from two reference reels by one tech creator (Instagram DggLbUDB12S and Dg
 - `scripts/render.sh <page.html> <hash> <seconds> <out.mp4>`: renders frame-exact at 30 fps to HEVC (one at a time: the renderer uses a fixed debugging port).
 - The fc-local set (`media/bg/scenes.js`) has ten more recipes: laptop and `$0` with a struck API-key pill, giant numeral plus icon plus file card, three cards struck out then a fly-through to a `37×` glass stat, typed command cards, icon row panning to a glass MCP icon, a wall of pages sucked into a terminal that turns to markdown, browser card plus JS badge plus Chrome icon, pills rising into a glass cloud, and a count to `1,000`.
 
+## Layout: mix halves and full pages
+
+The reference reels alternate, and so should the video: about half the beats as **half-and-half** (graphic in the top 1080x960, presenter below) and the rest full page, never three full pages in a row. In fc-local, wide or single-row beats went half (icon rows, a numeral plus an icon, command cards, a browser card, a counter), and beats that need the height or a big moment stayed full (the 37× stat fly-through, the wall of pages into a terminal, pills rising into a cloud, the first beat after the intro).
+- Half: render `#<scene>-half-night` and place it on a track **below** the Avatar track, with the avatar clip at scale 1, y -540 over the bottom half. Keep content between y -400 and +400.
+- Full: render `-full-night`, on a track above the Avatar track.
+- `full: true` in a scene forces full whatever the hash says: leave it off any scene that may go half.
+
 ## Workflow
 
 1. Copy `template/` into the project's `media/bg/`, put the video's screenshots and logos in `assets/`, and write a fresh `scenes.js`: one scene per beat, its `dur` the beat's exact length on the timeline.
 2. Read the narration's word times (`transcript_get` with `format: "words"`) and set each entrance on its word (scene-local seconds = word time − beat start). Things land **on** the word, not after it.
 3. Check stills at two or three times per scene (`stills.ts`), fix, then `render.sh` each into `media/bg-<scene>-v1.mp4` (new name per revision: Beacon caches by name).
 4. Place full-page beats on a track above the Avatar track (the avatar is hidden), half beats on a track below it with the avatar at scale 1, y -540.
-5. Grade with the film look below and look at it with `frames_sheet`.
+5. Never cut to an empty frame: something is on screen and moving from the beat's first frame (the first fc-local icons beat opened on a second of empty blue). A camera panning along a row follows each element as it lands (sum of eased steps), not one long linear pan that overshoots into empty space.
+6. Grade with the film look below and look at it with `frames_sheet`.
 
 ## Transitions: hard cuts
 
