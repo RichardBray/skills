@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Blue-glass motion graphics engine; scenes live in scenes.js. Open as index.html#<scene>-<half|full>[-night]; window.__frame(t) draws scene-local second t. -->
+<style>
+:root{--glow:rgba(90,150,255,.55);--deep:rgba(4,16,90,.75);--b1:#1846d6;--b2:#1238c2;--b3:#0b2a9e;--vig:rgba(2,8,50,.45);--glass1:rgba(200,220,255,.42);--glass2:rgba(140,175,255,.22);--accent:#1238c2}
+/* night: the darker, near-black blue */
+body.night{--glow:rgba(45,95,255,.42);--deep:rgba(0,2,14,.9);--b1:#0b1a4f;--b2:#071237;--b3:#030820;--vig:rgba(0,0,8,.6);--glass1:rgba(140,170,255,.26);--glass2:rgba(70,100,220,.12);--accent:#0b1a4f}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--b3)}
+body{font-family:"SF Pro Display",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;color:#fff}
+#stage{position:absolute;left:0;top:0;width:1080px;height:960px;overflow:hidden}
+body.full #stage{height:1920px}
+/* the blue field */
+#bg{position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 50% -10%,var(--glow),rgba(90,150,255,0) 60%),
+  radial-gradient(90% 60% at 50% 115%,var(--deep),rgba(4,16,90,0) 70%),
+  linear-gradient(180deg,var(--b1) 0%,var(--b2) 45%,var(--b3) 100%)}
+#bg:after{content:"";position:absolute;inset:0;opacity:.11;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+#sheen{position:absolute;inset:-20%;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(160,200,255,.10) 50%,rgba(255,255,255,0) 60%)}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(110% 80% at 50% 45%,rgba(0,0,0,0) 55%,var(--vig) 100%)}
+.o{opacity:0;position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,filter,opacity}
+/* dark app card */
+.card{border-radius:30px;background:#12151f;border:1.5px solid rgba(255,255,255,.14);overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,8,60,.55),0 0 0 1px rgba(0,0,0,.3)}
+.card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.card .bar{height:34px;background:#1b1f2c;display:flex;align-items:center;gap:9px;padding-left:16px}
+.card .bar i{width:11px;height:11px;border-radius:6px;background:#ff5f57}.card .bar i+i{background:#febc2e}.card .bar i+i+i{background:#28c840}
+/* frosted glass */
+.glass{border-radius:44px;background:linear-gradient(160deg,var(--glass1),var(--glass2));
+  border:2px solid rgba(255,255,255,.5);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -20px 40px rgba(40,80,200,.18),0 40px 90px rgba(0,10,70,.45);
+  backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);text-align:center}
+/* glossy app icon */
+.icon{border-radius:23%;background:linear-gradient(170deg,#ffffff 0%,#eef1f7 60%,#dfe4ee 100%);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,1),inset 0 -14px 26px rgba(20,40,90,.10),0 34px 70px rgba(0,10,70,.5);display:flex;align-items:center;justify-content:center}
+.icon:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(150deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 38%)}
+.icon img{width:56%;height:56%;position:relative;z-index:1}
+.icon.glass{background:linear-gradient(160deg,rgba(200,220,255,.5),rgba(140,175,255,.25))}
+.lbl{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:500;font-size:48px;text-shadow:0 4px 18px rgba(0,10,70,.45)}
+/* pill */
+.pill{height:64px;border-radius:32px;padding:0 26px 0 10px;display:flex;align-items:center;gap:14px;font-size:32px;font-weight:500;white-space:nowrap;
+  background:rgba(170,195,255,.28);border:1.5px solid rgba(255,255,255,.5);backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,10,70,.35)}
+.pill b{width:46px;height:46px;border-radius:23px;background:rgba(255,255,255,.92);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:28px}
+/* titles */
+.title{position:absolute;left:0;right:0;text-align:center;font-weight:500;font-size:84px;letter-spacing:-.015em;white-space:nowrap}
+.title span{display:inline-block;margin:0 .13em}
+.ghost{opacity:.16;filter:blur(7px)}
+.mono{font-family:"SF Mono",ui-monospace,Menlo,monospace}
+</style></head><body>
+<div id="stage"><div id="bg"></div><div id="sheen"></div><div id="world"></div><div id="vig"></div></div>
+<script>
+// ---------- helpers ----------
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), seg=(t,a,b)=>clamp((t-a)/(b-a)), lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3), eo5=x=>1-Math.pow(1-x,5), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const W=1080; let H=960; const P=1400;            // perspective distance (px)
+const world=document.getElementById('world');
+function mk(html,cls='',w,h){const d=document.createElement('div');d.className='o '+cls;d.innerHTML=html;if(w)d.style.width=w+'px';if(h)d.style.height=h+'px';world.appendChild(d);d._w=w||0;d._h=h||0;return d}
+// camera: {x,y,z,focus}; objects live in a world where (0,0,0) is the stage centre, +y down, +z away
+const cam={x:0,y:0,z:0,focus:0,dof:.018};
+function place(el,{x=0,y=0,z=0,ry=0,rx=0,rz=0,s=1,o=1,blur=null}){
+  const d=z-cam.z, k=P/(P+d); if(P+d<=10){el.style.opacity=0;return}
+  const sx=W/2+(x-cam.x)*k, sy=H/2+(y-cam.y)*k;
+  const b=blur!==null?blur:Math.min(18,Math.abs(z-cam.focus)*cam.dof);
+  el.style.transform=`translate(${sx-el._w/2}px,${sy-el._h/2}px) scale(${k*s}) perspective(1600px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+  el.style.filter=b>.3?`blur(${b.toFixed(2)}px)`:'none'; el.style.opacity=o; el.style.zIndex=Math.round(5000-z);
+}
+// words resolve out of a blur one by one, from the right
+function words(el,text){el.innerHTML=text.split(' ').map(w=>`<span>${w}</span>`).join('');return [...el.children]}
+function reveal(ws,t,at,step=.09,dur=.35){ws.forEach((s,i)=>{const k=eo(seg(t,at+i*step,at+i*step+dur));s.style.opacity=k;s.style.filter=`blur(${(1-k)*16}px)`;s.style.transform=`translateX(${(1-k)*40}px)`})}
+function ring(r,stroke=9){return `<svg width="${2*r+40}" height="${2*r+40}" style="position:absolute;left:0;top:0;overflow:visible"><circle cx="${r+20}" cy="${r+20}" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="${stroke}"/><circle class="arc" cx="${r+20}" cy="${r+20}" r="${r}" fill="none" stroke="#fff" stroke-width="${stroke}" stroke-linecap="round" transform="rotate(-90 ${r+20} ${r+20})" stroke-dasharray="${2*Math.PI*r}" stroke-dashoffset="${2*Math.PI*r}"/></svg>`}
+const A=window.ASSETS||'assets/';
+
+</script>
+<script src="scenes.js"></script>
+<script>
+const [name,mode,pal]=(location.hash.slice(1)||'workflow-half').split('-');
+if(pal==='night')document.body.classList.add('night');
+if(mode==='full'||SCENES[name].full){document.body.classList.add('full');H=1920}
+const frame=SCENES[name].build();
+window.__frame=t=>{frame(t);document.getElementById('sheen').style.transform=`translateX(${Math.sin(t*.35)*120}px)`};
+window.__dur=SCENES[name].dur;
+document.fonts.ready.then(()=>window.__frame(0));
+</script></body></html>
