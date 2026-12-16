@@ -26,7 +26,7 @@ The user asks for the plan first. Get word times with `transcript_get` (format `
 - **One world** for the whole section; beats are camera moves inside it, not new scenes. Build it from the script's metaphor (the web as a counter of glowing website pages, a gold mannequin as the AI scraper, a cloud server tower, a gold laptop).
 - **Colour = meaning**: orange (Firecrawl, working), red (cost, bad), green (local, good). Outlines change colour on the spoken word.
 - A **freeze + whip** on the turn ("But…"): the world stops, then a motion-blurred camera whip to the answer, full screen.
-- Titles say the line in 2–4 words per line; chips carry one live number (pages counting, credits climbing). A made-up counter is illustrative: say so to the user.
+- **Minimal text** (the user's rule for every motion graphic): the narration carries the words, so show things, not sentences. At most one short title for the whole section's key idea (not one per line), and chips carry one live number (pages counting, credits climbing). Never restate each spoken line on screen. A made-up counter is illustrative: say so to the user.
 - Ask two things in the plan: how it meets the rest of the video's style (the approved answer: dark 3D for the intro only, a hard deliberate Punch Glitch into the beige graphics) and captions (the user said no).
 
 ## 3. Build (template/)
@@ -58,3 +58,20 @@ The user asks for the plan first. Get word times with `transcript_get` (format `
 - Check with `frames_sheet` across the section and the cut after it, then `comment_remove` the user's comment.
 
 See `gotchas.md` for the traps.
+
+## Film look
+
+Grade the rendered 3D clip in Beacon with `film-look` so the gold and neon bloom: a CineStill-style warm halation look.
+
+```
+strength 1, exposure 0.03, warmth 0.35, tint 0.02, fade 0.04, contrast 1.08, saturation 1.15,
+grain 0.1, grainSize 0.8, halation 0.45, halationSize 10, vignette 0.22,
+splitTone 0.18, shadowHue 210, highlightHue 35, highlightStrength 0.6
+```
+
+Keep the in-render grade pass light when this is on, or grain and vignette double up.
+
+## Related
+
+`motion-blue-glass` (glassy blue 2.5D, hard cuts, its music notes) and `motion-2d-pop` (flat colourful UI with a pixel mascot) cover the rest of a video's graphics.
+
