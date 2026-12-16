@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 2D pop motion graphics engine; scenes live in scenes.js. Open as index.html#<scene>-<half|full>. window.__frame(t) draws scene-local second t. -->
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b0d1e}
+body{font-family:"SF Pro Display",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;color:#fff}
+#stage{position:absolute;left:0;top:0;width:1080px;height:960px;overflow:hidden}
+body.full #stage{height:1920px}
+.bg{position:absolute;inset:0;opacity:0}
+/* space: navy to violet with coloured glows and stars */
+#space{background:radial-gradient(60% 40% at 20% 85%,rgba(150,60,200,.35),transparent 70%),radial-gradient(70% 50% at 85% 10%,rgba(60,90,255,.35),transparent 70%),linear-gradient(180deg,#141a4a 0%,#1d1650 55%,#120c2c 100%)}
+#orange{background:radial-gradient(80% 60% at 50% 20%,#ffb08a,transparent 70%),linear-gradient(180deg,#f47c4c,#e8603a)}
+#ink{background:radial-gradient(70% 50% at 50% 40%,#2a2a33,transparent 75%),#141418}
+#ink:before{content:"";position:absolute;inset:0;opacity:.18;background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.4px);background-size:14px 14px}
+#paper{background:#e9442e}
+#paper:after{content:"";position:absolute;inset:0;opacity:.25;mix-blend-mode:multiply;background-image:radial-gradient(rgba(120,0,0,.6) 1px,transparent 1.5px);background-size:7px 7px}
+#grain{position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+.o{position:absolute;left:0;top:0;opacity:0;transform-origin:50% 50%;will-change:transform,opacity}
+.star{width:4px;height:4px;border-radius:50%;background:#fff}
+/* white app tile */
+.tile{border-radius:26px;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center}
+.tile img{width:58%;height:58%}
+.tile.dark{background:#16171d;border:2px solid rgba(255,255,255,.12)}
+/* dark UI panel */
+.panel{border-radius:28px;background:rgba(16,18,30,.92);border:2px solid rgba(255,255,255,.1);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.row{display:flex;align-items:center;gap:22px;height:92px;padding:0 30px;font-size:38px;font-weight:600}
+.row img{width:52px;height:52px;border-radius:12px;background:#fff;padding:6px;box-sizing:border-box}
+.tog{margin-left:auto;width:96px;height:54px;border-radius:27px;background:#3a3d4a;position:relative}
+.tog i{position:absolute;top:5px;left:5px;width:44px;height:44px;border-radius:22px;background:#fff}
+/* white card */
+.wcard{border-radius:28px;background:#fff;color:#16171d;box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.mono{font-family:"SF Mono",ui-monospace,Menlo,monospace}
+.hl{background:linear-gradient(90deg,#ffe14d 0 0) no-repeat;background-size:0% 100%;padding:0 4px}
+.beam{background:linear-gradient(180deg,rgba(255,230,200,.55),rgba(255,230,200,0));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(2px)}
+/* ransom letters */
+.rl{display:inline-flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 8px 16px rgba(0,0,0,.35)}
+.torn{position:absolute;left:-20px;right:-20px;height:60px;background:#f2ede4;clip-path:polygon(0 40%,4% 55%,8% 35%,13% 60%,18% 40%,24% 58%,30% 38%,36% 62%,42% 42%,48% 57%,54% 36%,60% 60%,66% 40%,72% 58%,78% 37%,84% 61%,90% 41%,95% 56%,100% 40%,100% 100%,0 100%)}
+</style></head><body>
+<div id="stage"><div id="space" class="bg"></div><div id="orange" class="bg"></div><div id="ink" class="bg"></div><div id="paper" class="bg"></div><div id="world"></div><div id="grain"></div></div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), seg=(t,a,b)=>clamp((t-a)/(b-a)), lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3), eo5=x=>1-Math.pow(1-x,5), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const W=1080; let H=960; const A=window.ASSETS||'assets/';
+const world=document.getElementById('world');
+function bg(id){document.getElementById(id).style.opacity=1}
+function mk(html,cls='',w,h){const d=document.createElement('div');d.className='o '+cls;d.innerHTML=html;if(w)d.style.width=w+'px';if(h)d.style.height=h+'px';world.appendChild(d);d._w=w||0;d._h=h||0;return d}
+// flat 2D: (x,y) from the stage centre, +y down; cam pans/zooms the whole world
+const cam={x:0,y:0,zoom:1};
+function place(el,{x=0,y=0,s=1,r=0,o=1,z=0}){
+  const k=cam.zoom, sx=W/2+(x-cam.x)*k, sy=H/2+(y-cam.y)*k;
+  el.style.transform=`translate(${sx-el._w/2}px,${sy-el._h/2}px) scale(${k*s}) rotate(${r}deg)`;el.style.opacity=o;el.style.zIndex=z+100;
+}
+// pop: scale overshoot in, the house entrance
+const pop=(t,at,d=.35)=>Math.max(.001,back(seg(t,at,at+d)));
+// seeded random, so every frame draws the same stars
+let _s=7;const rnd=()=>(_s=(_s*16807)%2147483647)/2147483647;
+function stars(n=70){const S=[];for(let i=0;i<n;i++){const d=mk('','star',4,4);S.push({d,x:(rnd()-.5)*1200,y:(rnd()-.5)*(H+200),s:.5+rnd()*1.6,p:rnd()*6,c:['#fff','#ffd28a','#9ab4ff','#ff8ab8'][i%4]});d.style.background=S[i].c}
+  return t=>S.forEach(q=>place(q.d,{x:q.x,y:q.y-t*6*q.s,s:q.s,o:.35+.5*Math.abs(Math.sin(t*1.3+q.p)),z:-50}))}
+// the pixel mascot: an original blocky robot from a pixel map (change MAP/COLOR to restyle)
+const MAP=['.....XX.....','....XXXX....','.....XX.....','.XXXXXXXXXX.','XXXXXXXXXXXX','XXXXXXXXXXXX','XXXXXXXXXXXX','XXXX....XXXX','.XXXXXXXXXX.','..XXX..XXX..'];
+function mascot(px=16,color='#f2774b'){const w=MAP[0].length*px,h=MAP.length*px;let html='';
+  MAP.forEach((row,j)=>[...row].forEach((c,i)=>{if(c==='X')html+=`<i style="position:absolute;left:${i*px}px;top:${j*px}px;width:${px+.5}px;height:${px+.5}px;background:${color}"></i>`}));
+  html+=`<b class="eye" style="position:absolute;left:${3*px}px;top:${5*px}px;width:${px}px;height:${px}px;background:#111"></b><b class="eye" style="position:absolute;left:${8*px}px;top:${5*px}px;width:${px}px;height:${px}px;background:#111"></b>`;
+  const d=mk(html,'',w,h);d.style.filter='drop-shadow(0 16px 20px rgba(0,0,0,.4))';
+  d.blink=t=>d.querySelectorAll('.eye').forEach(e=>e.style.height=((t%2.6)<.1?px*.25:px)+'px');return d}
+// cut-out ransom letters
+const PAPERS=[['#f4ecd8','#111'],['#1f8a7a','#f4ecd8'],['#f2b430','#111'],['#111','#f4ecd8'],['#e9442e','#f4ecd8']];
+function ransom(word,size=200){return [...word].map((ch,i)=>{const [b,f]=PAPERS[(i*3+word.length)%PAPERS.length];const fonts=['Georgia,serif','Impact,sans-serif','"Courier New",monospace','"Arial Black",sans-serif'];
+  const d=mk(ch,'rl',size*.82,size);d.style.cssText+=`;background:${b};color:${f};font-family:${fonts[i%4]};font-size:${size*.78}px`;return d})}
+</script>
+<script src="scenes.js"></script>
+<script>
+const [name,mode]=(location.hash.slice(1)||'grid-half').split('-');
+if(mode==='full'||SCENES[name].full){document.body.classList.add('full');H=1920}
+const frame=SCENES[name].build();
+window.__frame=t=>frame(t);
+window.__dur=SCENES[name].dur;
+document.fonts.ready.then(()=>window.__frame(0));
+</script></body></html>
