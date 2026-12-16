@@ -13,6 +13,12 @@ Approved on `~/client-videos/firecrawl/shorts/firecrawl-local-explainer/fc-local
 
 Order: **reference → style breakdown → plan (the user approves) → build → stills → full render → place in Beacon → transitions and sound.**
 
+## Render route: Beacon first, headless Chrome if it falls short
+
+Try Beacon's own motion-graphics tools first: read `beacon://docs/motion-graphics`, then build the beat with `motion_code` / `motion_render` (and `motion_style` for the look), so the graphic is made, rendered and placed inside Beacon, where the user can see and change it. Keep this skill's look, timing and minimal-text rules; only the renderer changes. The docs list three.js; check the post stack (bloom, depth of field, motion blur, grade pass) and the halves projection shift survive Beacon's renderer before building a whole section on it.
+
+Fall back to this skill's headless-Chrome scripts (below) when Beacon can't do the beat: the look doesn't match the approved style, a feature is missing, or the render fails or comes out wrong. Say which route each beat took and why. Beacon-first is untested on this style so far (the Reddit Short, 2026-12-16, was all headless Chrome): note what worked here.
+
 ## 1. Study a reference
 
 - The user sends an Instagram or TikTok link. `uvx yt-dlp -o <scratchpad>/ref/ref.%(ext)s <url>` works for public posts. A post marked "isn't available to everyone" needs the user's login: ask them to run yt-dlp themselves (`! uvx yt-dlp --cookies-from-browser <browser> ...`) or to send another reel. Reading their browser cookies yourself is blocked.

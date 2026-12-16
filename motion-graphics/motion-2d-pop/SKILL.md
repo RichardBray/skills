@@ -21,6 +21,12 @@ The user's rule for every motion-graphics skill: only the necessary text. The na
 - Text appears only as UI content (a typed prompt, a source name in a toggle row, a quoted comment, `$0.00`) or as one big ransom word for a title beat.
 - Blur or grey-bar names and handles that aren't the point (the reference greys out usernames).
 
+## Render route: Beacon first, headless Chrome if it falls short
+
+Try Beacon's own motion-graphics tools first: read `beacon://docs/motion-graphics`, then build the beat with `motion_code` / `motion_render` (and `motion_style` for the look), so the graphic is made, rendered and placed inside Beacon, where the user can see and change it. Keep this skill's look, timing and minimal-text rules; only the renderer changes. Check the pops, stars and pixel mascot render crisp.
+
+Fall back to this skill's headless-Chrome scripts (below) when Beacon can't do the beat: the look doesn't match the approved style, a feature is missing, or the render fails or comes out wrong. Say which route each beat took and why. Beacon-first is untested on this style so far (the Reddit Short, 2026-12-16, was all headless Chrome): note what worked here.
+
 ## Files
 
 - `template/index.html`: the engine (backdrops, `mk`, flat `place` with `cam.x/y/zoom`, `pop`, `stars`, `mascot`, `ransom`, easings, boot). Open as `index.html#<scene>-<half|full>`.

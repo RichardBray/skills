@@ -21,6 +21,12 @@ Built from two reference reels by one tech creator (Instagram DggLbUDB12S and Dg
 - Keep only text that *is* the content: a number (`37×`, `1,300+`, `1,000`), a product or logo name under its icon, a real command, a one- or two-word label on a stat ("faster", "data providers").
 - Prefer a struck-out card, a counter, a logo or a cursor to a caption.
 
+## Render route: Beacon first, headless Chrome if it falls short
+
+Try Beacon's own motion-graphics tools first: read `beacon://docs/motion-graphics`, then build the beat with `motion_code` / `motion_render` (and `motion_style` for the look), so the graphic is made, rendered and placed inside Beacon, where the user can see and change it. Keep this skill's look, timing and minimal-text rules; only the renderer changes. Check the perspective camera, depth blur and `backdrop-filter` glass survive Beacon's renderer.
+
+Fall back to this skill's headless-Chrome scripts (below) when Beacon can't do the beat: the look doesn't match the approved style, a feature is missing, or the render fails or comes out wrong. Say which route each beat took and why. Beacon-first is untested on this style so far (the Reddit Short, 2026-12-16, was all headless Chrome): note what worked here.
+
 ## Files
 
 - `template/index.html`: the engine (CSS, `mk`, `place`, camera, `words`/`reveal`, `ring`, easings, boot). Open as `index.html#<scene>-<half|full>[-night]`. `half` draws the top 1080x960 over an avatar in the bottom half; `full` draws 1080x1920.
