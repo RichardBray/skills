@@ -1,14 +1,15 @@
 // Renders a page with window.__frame(t) to numbered PNGs. Usage: bun render-html.ts <page.html> <outdir> <seconds> [fps]
 import { readdirSync, mkdirSync } from "node:fs";
-import { homedir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 const [page, outDir, secs, fpsArg = "30"] = process.argv.slice(2);
 const fps = Number(fpsArg), n = Math.round(Number(secs) * fps);
 mkdirSync(outDir, { recursive: true });
 const cache = `${homedir()}/Library/Caches/ms-playwright`;
 const dir = readdirSync(cache).filter((d) => d.startsWith("chromium_headless_shell-")).sort().at(-1)!;
 const sub = readdirSync(`${cache}/${dir}`).find((d) => d.startsWith("chrome-headless-shell"))!;
-const port = 9334;
-const proc = Bun.spawn([`${cache}/${dir}/${sub}/chrome-headless-shell`, "--headless", "--hide-scrollbars", "--allow-file-access-from-files", `--remote-debugging-port=${port}`, "about:blank"], { stderr: "ignore", stdout: "ignore" });
+// A free port each run: a fixed one let a second render (or a leftover Chrome) answer instead, and its frames were captured.
+const port = (() => { const s = Bun.listen({ hostname: "127.0.0.1", port: 0, socket: { data() {} } }); const p = s.port; s.stop(true); return p; })();
+const proc = Bun.spawn([`${cache}/${dir}/${sub}/chrome-headless-shell`, "--headless", "--hide-scrollbars", "--allow-file-access-from-files", `--remote-debugging-port=${port}`, `--user-data-dir=${tmpdir()}/render-html-${port}`, "about:blank"], { stderr: "ignore", stdout: "ignore" });
 let targets: any[] = [];
 for (let i = 0; i < 50 && !targets.length; i++) { await Bun.sleep(200); try { targets = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).filter((t: any) => t.type === "page"); } catch {} }
 const ws = new WebSocket(targets[0].webSocketDebuggerUrl);
