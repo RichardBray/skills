@@ -15,7 +15,7 @@ and `firecrawl-jobs` (configs in `configs/<slug>-captions.json`, panels in
 Work from the HyperFrames project `~/fc/firecrawl-transition` (`cd` there first):
 `assets/`, `configs/`, `compositions/`, `thumbnails/` and `final/` are relative to it.
 
-Scripts live in `~/skills/short-edit/scripts/` (run them from the project root):
+Scripts live in `~/skills/video/short-edit/scripts/` (run them from the project root):
 - `detect_layout.py <video> [--green]` prints layout runs (`full`, `split@<y>`, `green y0-y1`).
 - `gen_captions.py <config.json>` writes the composition and prints every caption (start, duration, position, text).
 - `shorts_titles.py "query" ...` real Shorts titles with view counts, highest first (step 6).
@@ -157,7 +157,7 @@ real-looking footage with Seedance 1 Pro on Replicate and mount it as a muted
 `<video>` in a tiny sub-comp (`compositions/coffee-subway-video-panel.html`):
 
 ```bash
-python3 ~/skills/short-edit/scripts/gen_footage.py <slug>-<scene> 1080 960 3.9 \
+python3 ~/skills/video/short-edit/scripts/gen_footage.py <slug>-<scene> 1080 960 3.9 \
   "Morning rush hour in Williamsburg: commuters with coffee cups stream along a sidewalk toward a subway staircase with green railings, seen from behind and slightly above, soft early sunlight." 71
 ```
 
@@ -173,7 +173,7 @@ python3 ~/skills/short-edit/scripts/gen_footage.py <slug>-<scene> 1080 960 3.9 \
 ## 4. Lint, render, verify
 
 ```bash
-python3 ~/skills/short-edit/scripts/gen_captions.py configs/<slug>-captions.json
+python3 ~/skills/video/short-edit/scripts/gen_captions.py configs/<slug>-captions.json
 npx --yes hyperframes@0.6.88 lint 2>&1 | grep -A1 "\[compositions/<slug>"     # no ✗ allowed
 npx --yes hyperframes@0.6.88 render -c compositions/<slug>-captions.html -o final/videos/<slug>-captions.mp4 -q high
 ```
@@ -222,7 +222,7 @@ The user asks for these right after every edit, so do it as part of "the usual".
    formulas or the spoken hook ("Hedge Funds Pay Thousands For This Data, Claude
    Gets It Free") as backups. Clickbait-but-true; no emoji in titles.
 4. **Rank with title-research's scorer**, and show the score in the table:
-   `printf '%s\n' "T1" "T2" ... | python3 ~/skills/title-score/scripts/score.py -`
+   `printf '%s\n' "T1" "T2" ... | python3 ~/skills/writing/title-score/scripts/score.py -`
    (same script as `~/.claude-work/skills/title-score`). Iterate once on the top
    half (tweak the weakest sub-score) and re-score.
 5. Report a table: `# | Score | Title | Borrows from (real Short, views)`, sorted

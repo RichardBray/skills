@@ -7,4 +7,5 @@
 
 ## Skills are live
 - Every skill here is symlinked into `~/.claude/skills` and `~/.claude-work/skills` by `scripts/link.sh`, so edits take effect in new sessions immediately. Don't leave a skill half-edited.
-- After adding a skill, run `scripts/link.sh`.
+- Skills live in category folders (`video/`, `motion-graphics/`, `writing/`, `web/`, `dev/`, `agent/`), never at the top level. Put a new skill in the folder that fits, or make a new category folder.
+- After adding or moving a skill, run `scripts/link.sh`.

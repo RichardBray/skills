@@ -30,7 +30,7 @@ Or manually:
 ```bash
 git clone https://github.com/RichardBray/skills
 ln -s "$(pwd)/skills/delegate" ~/.claude/skills/delegate
-cp skills/delegate/agents/*.md ~/.claude/agents/
+cp skills/dev/delegate/agents/*.md ~/.claude/agents/
 ```
 
 Start a new Claude Code session and the skill plus all couriers register automatically.

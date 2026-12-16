@@ -102,7 +102,7 @@ list the top-half clips and check for gaps: a 3-frame gap showed black.
 **Screenshots** (real pages, never the user's inbox or workspace):
 - Browser width **400 CSS px** (user rule; 300 for narrow pages) at 2x pixel
   density, iPhone user agent, so pages show their mobile layout:
-  `~/skills/short-edit-beacon/scripts/screenshot.sh <out.png> <url> [height]`. Headless Chromium from
+  `~/skills/video/short-edit-beacon/scripts/screenshot.sh <out.png> <url> [height]`. Headless Chromium from
   Playwright's cache; Agent Browser or Chrome over CDP also work.
 - Crop to 800x711 (the panel's shape) from where the page's message starts,
   above any cookie banner: `scripts/crop_panel.py <in> <top_px> <out>` (save into the project's `media/screens/`).
@@ -196,7 +196,7 @@ cleaning again, so settle any cut or re-recorded line first.
 
 - `frames_sheet` over the short (16 frames) after each stage, plus
   `frame_at` on every highlight and logo moment.
-- `python3 ~/skills/short-edit-beacon/scripts/link_sync.py <project.beproj>` after any ripple: a clip
+- `python3 ~/skills/video/short-edit-beacon/scripts/link_sync.py <project.beproj>` after any ripple: a clip
   Ripple Delete only closes the gap on the tracks it touched, and once shifted
   a recording's audio 35 frames late from its camera on another track.
 - Report: what fills each time range, the costs (B-roll dollars, motion
