@@ -84,6 +84,16 @@ before touching anything:
   habit). This also cuts long screen-action silences (terminal running, a page
   loading): say which ones in the report so the user can open them back up
   for the screen pass.
+- **Tighten phrase boundaries** (added after claude-sabotage, 2026-12-02).
+  0.3 s left between phrases is still loose for the user. On their hand pass
+  they ripple-deleted 0.07-0.2 s at almost every comma or full stop ("code ‖
+  research ‖ longer tasks ‖ and one where…", "…filter. ‖ This is code that…").
+  After the 0.5/0.3 pass, run a second `transcript_removePauses` with `min:
+  0.2`, `keep: 0.12`. That takes every phrase gap down to about 0.1-0.15 s,
+  inside a sentence and between sentences. Leave dramatic beats the user lands
+  on purpose (a question, then "Not exactly.") at the first pass's 0.3 s. Then
+  run the joins check below: a tight gap is where a clipped breath or word
+  shows up.
 - `transcript_joins` `chopped: true` must come back empty:
   - Scraps at the head (bits of the first cut-away takes before the first
     kept word): `timeline_rippleDelete` from 0 to just before that word.
@@ -93,6 +103,29 @@ before touching anything:
 - `frames_sheet` over the whole timeline (20 frames): camera on screen
   throughout, no black or stray screen frames.
 
+## 4b. Fact pass (added after claude-sabotage, 2026-12-01)
+
+The user's hand pass on claude-sabotage removed lines Claude kept. Before
+reporting, read the cut transcript against the script's notes and sources
+and cut:
+
+- **Lines that say more than the source.** "they admitted they were wrong"
+  (the source said "a mistake"), "each time it finished" (only some of the
+  runs did). The script's `[note: …]` lines say what can't be claimed: check
+  each kept line against them. A take that is complete but wrong loses to a
+  shorter one that's right; if only the wrong take exists, cut it or flag it.
+- **A lead-in that says the same as the next line.** "the results were
+  exactly the same" followed by "whoever was asking made no difference": keep
+  the second.
+- **Redundant tails.** "fixed any tiny details. to match the spec word for
+  word": keep one.
+- **Lead-ins left before a gap** ("and whenever he called this out, ⟨2.8 s⟩
+  Claude would admit…"): cut the lead-in instead of leaving the gap.
+- **Gaps that removePauses leaves** (3-5 s with untranscribed sound): the user
+  closes them by hand. Find them with a words scan (gap > 0.8 s), cut each
+  with `transcript_cut` on the lead-in or a `timeline_rippleDelete` placed by
+  ear, and check `transcript_joins`; list any you couldn't close.
+
 ## 5. Report
 
 - Before → after length.
@@ -101,6 +134,30 @@ before touching anything:
 - Judgement calls the user might reverse: off-script lines kept, which CTA
   take, any word left doubled, any join left near a word, long screen-action
   pauses that were cut, where an oddly named section was placed.
+
+## Screen pass: split layout (when asked)
+
+Only when the user asks for a screen + camera stretch. The user's house layout
+(Firecrawl Local, re-used on anthropic-delete-rules 2026-12-11): the screen
+takes ~2/3 on the left, the camera ~1/3 on the right, on an orange grid
+background.
+
+- Background: `bg-orange-grid.png` (2400×1350; copy from
+  `~/client-videos/firecrawl/firecrawl-local/firecrawl_local.beproj/media/`
+  if the project lacks it). Image clip, scale 0.8, on a track at **index 0**
+  (below the footage; a "Backgrounds" track above the footage hides it).
+  One clip spanning the whole split stretch.
+- Screen (3326×2160 recordings): transform x −28.76, y 63.45, scale 0.547;
+  crop left 48, top 262, right 648, bottom 48 (48 hides the window's blue
+  edge); `round-corners` radius 14.
+- Camera (3840×2160, stream 1): transform x 740.19, y 6.27, scale 0.3032;
+  crop left 1371.26, top 168.03, right 1346.01, bottom 126.66;
+  `round-corners` radius 20 and `film-look` {strength 0.78, exposure −0.34,
+  warmth 0.5, tint −0.79, fade 0.16, contrast 1.03, saturation 1.28, grain
+  0.0781, grainSize 5, halation 0.16, halationSize 1.365, vignette 0.44,
+  splitTone 0.53, shadowHue 143, highlightHue 143, highlightStrength 0.46}.
+- Check a frame: a different screen size or camera framing needs the crop
+  nudged.
 
 ## Gotchas
 
