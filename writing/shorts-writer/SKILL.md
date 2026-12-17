@@ -15,8 +15,8 @@ If `richard-script-style` is not installed, still write like this:
 - One spoken phrase per line, with a blank line between lines.
 - Cues on their own line: `[show: ...]`, `[riff]`, `[note: ...]`.
 - No em-dashes. No hype words.
-- Say "Firecrawl Alexandria" on the first mention.
-- Long videos end with code `firecrawl1k`.
+- Say `Firecrawl` for the scraper or search product. Say `Firecrawl Alexandria` on the first mention of the data-provider library.
+- Long videos end with code `firecrawl1k`. If the credit amount is not confirmed on the public pages, keep the code and mark the amount in a one-line `[note: ...]`.
 
 ## Research first
 - Verify every fact, command, and claim before writing. Pull real demo numbers or live data rather than guessing or summarizing a README.
@@ -34,7 +34,7 @@ If `richard-script-style` is not installed, still write like this:
 - When listing AI agents, include ChatGPT alongside Claude Code and Cursor (`"it plugs into claude code, cursor, chatgpt and more"`).
 - Put real demo numbers in the script (days live, counts, hooks). Never invent results; leave a `[results: ...]` cue only when the run is still pending.
 - Give an honest take on any limitations or annoying things.
-- For Firecrawl brand Shorts, end with `comment fire for the setup link` (or the keyword the shoot uses), `or just go to firecrawl.dev/plugins`, then `subscribe for more`. Mention "Firecrawl Alexandria" on first mention when the demo uses it.
+- For Firecrawl brand Shorts, end with `comment fire for the setup link` (or the keyword the shoot uses), `or just go to firecrawl.dev/plugins`, then `subscribe for more`. Say `Firecrawl` for the scraper or search product. Say `Firecrawl Alexandria` on the first mention of the data-provider library when the demo uses it.
 - For non-Firecrawl Shorts, end with "subscribe for more" and a short relevant sign-off.
 - No section headers in the spoken body. One flowing script.
 - Length: ~150 spoken words (at most ~30 spoken lines, excluding blank lines, titles, cues, and `##` blocks).

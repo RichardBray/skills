@@ -16,9 +16,10 @@ description: >-
 
 ## Format
 - File `script.md`. Start with 1-4 candidate titles as `# H1` lines.
-- Sections as `##`:
+- Sections as `##`. These headings govern the script. `longs-5min-writer` budgets words under the same headings and does not rename them.
   - How-to / feature videos: `Intro`, `Exp` (context), then practical sections (`Setup`, `Demo 1`, `Demo 2`).
-  - Hands-on test / news-review videos: `Intro`, `How it was built` (creator + architecture), `Look and feel` (first-person setup + disclaimer), `Performance` (real benchmark numbers + caveats), `Features` (honest limits + verdict + HN/X tension), `Outro`.
+  - Hands-on test / review (RSCode): `Intro`, `How it was built` (creator + architecture), `Look and feel` (first-person setup + disclaimer), `Performance` (real benchmark numbers + caveats), `Features` (honest limits + verdict + HN/X tension), `Outro`.
+  - News + agent demo (Sabotage / Alexandria): `Intro`, `Exp`, `Demo`, `Outro`.
   - Model / benchmark test videos: `Intro` (100-120 words, no results), `Exp` (~240 words: three "what changed" beats, each with a `[show:]` of the primary source), `Tests` (~430 words, max 2-3 test stories), `Demo` (~180 words, results-first tie-in), `Outro`.
 - One spoken phrase per line, blank line between lines. Lowercase, conversational, little punctuation. One breath per line.
 - Lots of visual cues in square brackets on their own line: `[show: ...]` after most beats, `[results: ...]`, `[riff]` where he'll ad-lib, `[note: ...]`.
@@ -41,7 +42,7 @@ description: >-
 - **Spoken tests:** the spoken body gets at most 2-3 test stories. Each follows setup, then the scoreboard, then the cost bars, then an honest twist. Say numbers plainly aloud ("4 cents", "2 dollars 62").
 - **Visual tests:** games, 3D scenes, and websites get a short `[riff]` slot with a `[show: ...]` grid so he talks live instead of reading numbers. Extra tests become "I ran a few other tests" plus a link.
 - **Honest "not as good as" beat:** every model video includes at least one, taken from the data (steps, tokens, time, or code cleanliness: "cheaper, not smarter", "one run, an example not an average"). Never say "beats" or "free" without the caveat.
-- **Results-first demos:** when an audited benchmark or web test already exists, lead with the scoreboard plus one sentence on why. Do not script a live prompt walkthrough with `[results: ...]` stubs.
+- **Results-first demos:** when an audited benchmark or web test already exists, lead with the scoreboard plus one sentence on why, and name whose audit or harness it came from. Do not script a live prompt walkthrough with `[results: ...]` stubs for a bench that is already done. When Richard still has to run his own Firecrawl or Mac comparison, leave `[results: TBD]` or `[results: UNRUN]` only on those unrun Mac arms.
 - **Honest limits and verdict:** spell out what's actually broken or missing (e.g. missing extensions, manual setup steps), give a clear verdict ("close, but not a replacement"), and tie in the sharpest HN/X debate or irony.
 
 
@@ -52,9 +53,10 @@ description: >-
 
 
 ## Ending / CTA
-- End on the Firecrawl Alexandria pitch, always saying "Firecrawl Alexandria" on first mention, sold on breadth with concrete examples ("over 1,300 providers" as of Dec 2026; check `alexandria.firecrawl.dev/tools` for live count).
+- Say `Firecrawl` when talking about Firecrawl the scraper or search product. Say `Firecrawl Alexandria` on the first mention of the data-provider library, so an intro about scraping does not call the scraper Alexandria.
+- End on the Firecrawl Alexandria pitch, sold on breadth. Check `alexandria.firecrawl.dev/tools` live on the day of drafting, speak that live tools-page count, and put any disagreeing index figure in a `[note: ...]`. Do not repeat a hardcoded provider count.
 - When pointing to something built with it, use a real tool Richard actually built (e.g. adfinder), not a made-up demo.
-- Give the sign-up and exclusive code (`firecrawl1k` for 1,000 extra credits on long videos), then a closing thought or "check out the next video".
+- Give the sign-up and code `firecrawl1k` (1,000 extra credits on long videos), then a closing thought or "check out the next video". If the code is missing from the public pricing or plugins pages, or sources disagree on the credit count, keep `firecrawl1k` in the script and mark the credit amount in a one-line `[note: ...]` to recheck before recording. Do not invent another amount, and do not put hedge-y wording in the spoken lines.
 - Never drop the outro during a rewrite. Always verify `script.md` ends cleanly with Firecrawl Alexandria, `firecrawl1k`, and a next-video line.
 - Skip "hit like", "tell me in the comments", "i'm no expert" and long recaps.
 

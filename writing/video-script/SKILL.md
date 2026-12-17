@@ -31,8 +31,8 @@ If `richard-script-style` is not installed, still write like this:
 - One spoken phrase per line, with a blank line between lines.
 - Cues on their own line: `[show: ...]`, `[riff]`, `[note: ...]`.
 - No em-dashes. No hype words.
-- Say "Firecrawl Alexandria" on the first mention.
-- Long videos end with code `firecrawl1k`.
+- Say `Firecrawl` for the scraper or search product. Say `Firecrawl Alexandria` on the first mention of the data-provider library.
+- Long videos end with code `firecrawl1k`. If the credit amount is not confirmed on the public pages, keep the code and mark the amount in a one-line `[note: ...]`.
 
 ## Before writing
 
@@ -88,7 +88,7 @@ Two shapes. Use the one that matches the video.
 
 ### Outro and Notes (both shapes)
 
-- **`## Outro`:** an honest verdict when the video is a test, then the Firecrawl Alexandria pitch. Always say "Firecrawl Alexandria" on the first mention, sold on breadth. Check `alexandria.firecrawl.dev/tools` and say the live provider count (over 1,300 as of Dec 2026). When you point at something built with it, use a real tool he built (adfinder), not an invented demo. Then `firecrawl.dev/plugins` and code `firecrawl1k` for 1,000 extra credits.
+- **`## Outro`:** an honest verdict when the video is a test, then the Firecrawl Alexandria pitch. Say `Firecrawl` for the scraper or search product. Say `Firecrawl Alexandria` on the first mention of the data-provider library. Check `alexandria.firecrawl.dev/tools` live on the day of drafting, speak that live tools-page count, and put any disagreeing index figure in a `[note: ...]`. When you point at something built with it, use a real tool he built (adfinder), not an invented demo. Then `firecrawl.dev/plugins` and code `firecrawl1k` (1,000 extra credits). If the code is missing from the public pricing or plugins pages, or sources disagree on the credit count, keep `firecrawl1k` in the spoken lines and mark the credit amount in a one-line `[note: ...]` to recheck before recording. Do not invent another amount.
 - **`## Notes`:**
   - for anything demoed or built on camera, "Recording the build" and "Recording the demo" blocks: how to run it, which examples are cached, per-demo gotchas and what to re-check on the day;
   - caveats to say on camera;

@@ -25,4 +25,4 @@ npx skills add https://github.com/RichardBray/skills --skill model-video-test-su
 /longs-5min-writer [title or topic]
 ```
 
-Saves `script.md`, `research.md`, and `claims.md` under `~/client-videos/firecrawl/<slug>/`. When Richard is in the loop, also save a one-page `brief.md` for a 2-minute sign-off before drafting.
+Saves `script.md`, `research.md`, `claims.md`, and `brief.md` under `~/client-videos/firecrawl/<slug>/`. `brief.md` is the 2-minute sign-off when Richard is in the loop. If the caller already asked for the script in the same pass, or named another directory, draft there and do not pretend the sign-off happened.
