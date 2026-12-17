@@ -10,7 +10,7 @@ description: >-
 # longs-5min-writer
 
 Goal: a well-researched script that finishes as a 5-7 min video (~300-440s), so Richard can ship high-substance videos faster each week.
-Voice and file format come from `richard-script-style` (read it first). For any video about an AI model or a model comparison, also read `model-video-test-suite` and finish its automatic runs before drafting.
+Voice and file format come from `richard-script-style` (read it first). For any video about an AI model or a model comparison, also read `model-video-test-suite` and finish its 3 to 4 visual tests before drafting.
 Install `richard-script-style` alongside this skill. For a model video, also install `model-video-test-suite`.
 Based on transcripts of: Claude sabotage (9wjdMEhXXD8, 7:00), Alexandria republish (h9hGvobVeNA, 5:32), Claude skills (g4TIBcxzHxQ, 8:24), RSCode (G7nnbAbpPQ0, 7:21), plus Riemann and Claude Code leaks for news pacing, and the Dec 17 DeepSeek `script.md` for model tests.
 
@@ -25,7 +25,7 @@ If `richard-script-style` is not installed, still write like this:
 
 ## 0. Deep research gate (mandatory before drafting)
 Never write a script from a README, tweet, or press summary alone. Before drafting (and again after the first draft if any section lacks substance), run deep research (using Firecrawl Alexandria / web search, or delegate local research and hands-on benchmarking to Rex on Richard's Mac) and save `research.md` in `~/client-videos/firecrawl/<slug>/`.
-For a video about an AI model or a model comparison, follow `model-video-test-suite` and finish the automatic bench runs first.
+For a video about an AI model or a model comparison, follow `model-video-test-suite`: run 3 to 4 visual, screen-recordable tests first. A headless or CLI test is optional and at most one, and only when a core claim cannot be shown on screen.
 `research.md` must cover:
 1. **Who built it & background:** author's GitHub/profile, other projects they built, how they built this one (tools/harness, architecture choices, key tradeoffs).
 2. **Primary-source numbers:** verified stats and benchmarks with exact URLs.
@@ -106,7 +106,7 @@ Paying off: first concrete proof or real result by ~2:30, clear verdict before t
 - When the video is an agent demo, test in Claude (Claude Code or desktop with the Firecrawl plugin) showing Alexandria beating model memory/web search on speed, tokens, or accuracy with real run numbers.
 - Never invent results or demos. When a run is still pending and the video is not a results-first model test, use `[results: ...]` cues and `[note: ...]` with the measured source. Leave out any demo that cannot be tested before recording.
 - When an audited benchmark or web test already exists, lead with that scoreboard plus one sentence on why, and name whose audit or harness it came from. Do not script a live prompt walkthrough with `[results: ...]` stubs for a bench that is already done. When Richard still needs his own Firecrawl or Mac comparison, leave `[results: TBD]` or `[results: UNRUN]` only on those unrun Mac arms.
-- A model comparison follows `model-video-test-suite`: at most 2-3 spoken test stories (setup, then scoreboard, then cost bars, then the honest twist), a `[riff]` with a `[show: ...]` grid for visual tests, and at least one "not as good as" beat from the data ("cheaper, not smarter"). Never say "beats" or "free" without the caveat.
+- A model comparison follows `model-video-test-suite`: 3 to 4 visual tests run, at most 2-3 of them spoken (setup, then the side-by-side scoreboard, then cost and speed, then the honest twist), a `[riff]` with a `[show: ...]` grid, and at least one "not as good as" beat from the data ("cheaper, not smarter"). A headless test is optional and at most one. Never say "beats" or "free" without the caveat.
 - Fake names and emails in anything on screen; blur real ones.
 
 ## 7. Topic and Firecrawl rules

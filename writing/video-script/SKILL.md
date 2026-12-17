@@ -17,7 +17,7 @@ VIDEOS_DIR=~/client-videos/firecrawl
 
 Bare paths below (`data/...`, `references/what-performs.md`, `scripts/...`) are relative to `$REPO`. `$SKILL/references/lessons.md` is this skill's own file.
 
-Install `richard-script-style` alongside this skill. For a video about an AI model or a model comparison, also install `model-video-test-suite` and finish its automatic runs before drafting.
+Install `richard-script-style` alongside this skill. For a video about an AI model or a model comparison, also install `model-video-test-suite` and finish its 3 to 4 visual tests before drafting.
 
 ```sh
 npx skills add https://github.com/RichardBray/skills --skill video-script

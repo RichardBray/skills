@@ -2,7 +2,7 @@
 
 Write a 5-7 minute YouTube script for the Firecrawl channel from a chosen title. Deep research and hands-on testing come before the draft.
 
-Read `richard-script-style` first for voice and file format. This skill adds the research gate, the ~850 spoken-word target (750-900), packaging, and the Alexandria tie-in. For a video about an AI model or a model comparison, also use `model-video-test-suite`.
+Read `richard-script-style` first for voice and file format. This skill adds the research gate, the ~850 spoken-word target (750-900), packaging, and the Alexandria tie-in. For a video about an AI model or a model comparison, also use `model-video-test-suite` (3 to 4 visual tests, not a large headless batch).
 
 ## Installation
 

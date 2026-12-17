@@ -1,6 +1,6 @@
 # model-video-test-suite
 
-Benchmarks to run before drafting a YouTube script about a new coding or agent LLM, or a head-to-head model comparison. Do not use the coding bug-fix or one-shot build benches for a non-model plugin or a published research-behavior study. Automatic tests, tests to suggest and wait on, an integrity checklist, and the files that must exist before `script.md`.
+Visual tests to run before drafting a YouTube script about a new coding or agent LLM, or a head-to-head model comparison. The default is 3 to 4 screen-recordable tests (an interactive UI, game, or canvas build, layout fidelity, and a Firecrawl demo whose output renders on screen). A headless or CLI benchmark is optional and at most one, and only to prove a core claim that cannot be shown on screen. Do not use this suite for a non-model plugin or a published research-behavior study.
 
 Install `richard-script-style` for voice. Draft with `longs-5min-writer` or `video-script`.
 
