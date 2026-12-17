@@ -21,7 +21,9 @@ Skills sit in category folders; `scripts/link.sh` links each one flat into `~/.c
 
 | Skill | Command | Description |
 |-------|---------|-------------|
-| Shorts Writer | `/shorts-writer` | Write short video scripts for developer-focused tech shorts |
+| Shorts Writer | `/shorts-writer` | Write ~150-word developer tech Shorts: research first, then an imperative, curiosity, or assumption-buster hook |
+| Richard Script Style | `/richard-script-style` | Richard's voice and format for long videos and Shorts: research first, 750-900 spoken words on longs, Firecrawl Alexandria and code `firecrawl1k` |
+| Longs 5min Writer | `/longs-5min-writer` | Write a 5-7 minute Firecrawl YouTube script from a title, after a `research.md` gate and hands-on checks |
 | Short Edit | `/short-edit` | Edit a recorded talking-head short: 1.2x speed-up, green-screen paper-cutout animation, phrase captions with logo pops, Shorts title research, descriptions and thumbnails |
 | Short Edit (Beacon) | `/short-edit-beacon` | Dress a short inside a Beacon project: rough cut, half/full-screen camera with punch-ins, 400px screenshots with highlighter wipes, motion graphics, B-roll, real logos, middle captions, Auphonic |
 | 3D Diorama motion graphics | `/motion-3d-diorama` | Heavy-3D cinematic motion graphics in Three.js from a reference reel: one gold-and-neon miniature world the camera flies through, bloom, depth of field, letter-reveal titles and glass chips, laid under the presenter in Beacon (`motion-graphics/`) |
@@ -31,7 +33,7 @@ Skills sit in category folders; `scripts/link.sh` links each one flat into `~/.c
 | Pylon Reaction (Beacon) | `/pylon-reaction-beacon` | A ping.with.me-style reaction Short: Pylon the traffic cone tests a creator's reel claim, replicates the steps on screen, blurs real names and emails, reacts with full-screen gags and scores it out of 5 |
 | Title Score | `/title-score` | Score a YouTube title 0-100 with a vidIQ-style heuristic breakdown |
 | Title Research | `/title-research` | Mine real top-performing YouTube titles for a topic, then generate and rank candidates |
-| Video Script | `/video-script` | Write and check a YouTube script from the channel's retention data and the lessons from past scripts (needs the firecrawl-data repo) |
+| Video Script | `/video-script` | Write and check a YouTube script from the channel's retention data and past-script lessons, after a `research.md` gate (750-900 spoken words; needs the firecrawl-data repo) |
 | Video to Article | `/video-to-article` | Turn a video into a search-first article with quotable answers, tables, FAQs and screenshots from the video |
 
 ### Websites

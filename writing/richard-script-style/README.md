@@ -1,0 +1,17 @@
+# richard-script-style
+
+Richard's voice and file format for long videos and Shorts. Read this before drafting or editing a script.
+
+## Installation
+
+```sh
+npx skills add https://github.com/RichardBray/skills --skill richard-script-style
+```
+
+## Usage
+
+```
+/richard-script-style
+```
+
+Research first (`research.md` beside `script.md`), then a lowercase, one-breath-per-line script. Long videos target 750-900 spoken words. Shorts target about 150 spoken words. First mention is "Firecrawl Alexandria". Long videos close with code `firecrawl1k`.
