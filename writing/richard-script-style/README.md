@@ -14,4 +14,4 @@ npx skills add https://github.com/RichardBray/skills --skill richard-script-styl
 /richard-script-style
 ```
 
-Research first (`research.md` beside `script.md`), then a lowercase, one-breath-per-line script. Long videos target 750-900 spoken words. Shorts target about 150 spoken words. First mention is "Firecrawl Alexandria". Long videos close with code `firecrawl1k`.
+Research first (`research.md` and `claims.md` beside `script.md`), then a lowercase, one-breath-per-line script. Long videos target about 850 spoken words (750-900). Shorts target about 150 spoken words. First mention is "Firecrawl Alexandria". Long videos close with code `firecrawl1k`.

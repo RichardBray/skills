@@ -3,17 +3,29 @@ name: longs-5min-writer
 description: >-
   Use when writing a 5-7 minute long-form YouTube script for Richard's Firecrawl
   channel from a chosen title: requires deep research and hands-on testing
-  before drafting, measured word budget (750-900 words), packaging, and a real
-  Firecrawl Alexandria tie-in.
+  before drafting, a ~850 spoken-word target (750-900), packaging, and a real
+  Firecrawl Alexandria tie-in. For an AI model or model comparison, also use
+  model-video-test-suite.
 ---
 # longs-5min-writer
 
 Goal: a well-researched script that finishes as a 5-7 min video (~300-440s), so Richard can ship high-substance videos faster each week.
-Voice and file format come from `richard-script-style` (read it first, do not duplicate it here).
-Based on transcripts of: Claude sabotage (9wjdMEhXXD8, 7:00), Alexandria republish (h9hGvobVeNA, 5:32), Claude skills (g4TIBcxzHxQ, 8:24), RSCode (G7nnbAbpPQ0, 7:21), plus Riemann and Claude Code leaks for news pacing.
+Voice and file format come from `richard-script-style` (read it first). For any video about an AI model or a model comparison, also read `model-video-test-suite` and finish its automatic runs before drafting.
+Install `richard-script-style` alongside this skill. For a model video, also install `model-video-test-suite`.
+Based on transcripts of: Claude sabotage (9wjdMEhXXD8, 7:00), Alexandria republish (h9hGvobVeNA, 5:32), Claude skills (g4TIBcxzHxQ, 8:24), RSCode (G7nnbAbpPQ0, 7:21), plus Riemann and Claude Code leaks for news pacing, and the Dec 17 DeepSeek `script.md` for model tests.
+
+## Voice fallback
+If `richard-script-style` is not installed, still write like this:
+- Lowercase.
+- One spoken phrase per line, with a blank line between lines.
+- Cues on their own line: `[show: ...]`, `[riff]`, `[note: ...]`.
+- No em-dashes. No hype words.
+- Say "Firecrawl Alexandria" on the first mention.
+- Long videos end with code `firecrawl1k`.
 
 ## 0. Deep research gate (mandatory before drafting)
 Never write a script from a README, tweet, or press summary alone. Before drafting (and again after the first draft if any section lacks substance), run deep research (using Firecrawl Alexandria / web search, or delegate local research and hands-on benchmarking to Rex on Richard's Mac) and save `research.md` in `~/client-videos/firecrawl/<slug>/`.
+For a video about an AI model or a model comparison, follow `model-video-test-suite` and finish the automatic bench runs first.
 `research.md` must cover:
 1. **Who built it & background:** author's GitHub/profile, other projects they built, how they built this one (tools/harness, architecture choices, key tradeoffs).
 2. **Primary-source numbers:** verified stats and benchmarks with exact URLs.
@@ -22,21 +34,26 @@ Never write a script from a README, tweet, or press summary alone. Before drafti
 5. **Community reaction:** top Hacker News / X / Reddit criticisms, maintenance questions, and sharp ironies.
 6. **Personal tie-in:** a real angle connecting it to Richard's own workflow (e.g. nvim user, M5 MacBook, or a real tool he built like adfinder).
 
-Only research-backed numbers may be spoken. Every measured claim carries a `[note: ...]` source.
+Also save `claims.md` beside `research.md`. Each spoken claim gets the source quote or audited run ID, and a "what you cannot say" line.
+When Richard is in the loop, also save a one-page `brief.md` and get a 2-minute sign-off before drafting. It holds the claim being tested, the 3 strongest facts, the audited scoreboard, claims to avoid, and the proposed 2-3 test stories.
+
+Only research-backed numbers may be spoken. Every measured claim carries a `[note: ...]` source. Notes inside `script.md` stay one line each.
 
 ## 1. Start from the title
 - Get the title first (<= 50 chars; his <=50 titles had median CTR 5.9% vs 4.65% longer). Real number or stat first, honest to its source.
+- Title numbers come from audited runs. A title claim like "just beat Opus" has to survive the caveats. If the caveat kills the claim, change the title.
 - The title promise must be said in the first 30s and paid off again in the test/demo.
 - Name Firecrawl in the title only when it is the subject. "(with Firecrawl)" added no CTR lift.
 - Write the title, a THUMB line (one number or outcome word + fixed Firecrawl flame, no logo-only) and the description opening before the script, then check the script delivers all three.
 
 ## 2. Length maths (measured)
 - Spoken pace: ~190 wpm.
-- Target **750-900 spoken words** in `script.md` (do NOT cap at ~450 words). He riffs ~1.2-1.4x, which lands finished videos at ~5:30-7:30 (e.g. RSCode shipped at ~887 script words -> 7:21 video).
+- Target **~850 spoken words**, inside a **750-900** budget (do NOT cap at ~450 words). He riffs ~1.2-1.4x, which lands finished videos at ~5:30-7:30 (e.g. RSCode shipped at ~887 script words -> 7:21 video).
 - Cues (`[...]`), `#` headings, and `[note: ...]` lines do not count toward spoken words.
+- Keep `script.md` lean. No 2,000-word notes block inside `script.md`.
 
 ## 3. Section budget (750-900 script words)
-Two supported structures depending on the video:
+Three supported structures depending on the video:
 - **Hands-on test / review (RSCode pattern):**
   - Intro (hook + personal aside + roadmap): 100-130 words
   - How it was built (creator, other apps, architecture): 120-150 words
@@ -49,12 +66,20 @@ Two supported structures depending on the video:
   - Exp (context & proof chain): 200-230 words
   - Demo (max 2-3 tested runs): 290-330 words
   - Outro (verdict, Alexandria, CTA): 120-150 words
+- **Model / benchmark test (DeepSeek pattern):**
+  - Intro: 100-120 words, no results
+  - Exp: ~240 words
+  - Tests: ~430 words
+  - Demo / tie-in: 150-180 words, results-first
+  - Outro: 80-120 words
+  - Spoken total stays at or under 900 (aim ~850). If those section targets sum past 900, cut Tests and Demo first.
 
-Paying off: first concrete proof or real result by ~2:30, clear verdict before the outro.
+Paying off: first concrete proof or real result by ~2:30, clear verdict before the outro. Model videos keep the scoreboard out of the intro and show the first audited result in Tests.
 
 ## 4. Hook (first 4-10 lines, <= 35s)
 - **News / hands-on test:** open with a punchy opinion or story take ("vibe coding is getting a bit out of hand / because someone has rebuilt the whole of vs code / in rust"), add a brief personal tangent, then frame the viewer decision ("i tested both side by side in detail... if you still write code by hand, this one is for you").
-- **How-to / claim test:** open on the payoff or big claim with a hard number by ~10s, then the question, then "i tested it" / roadmap.
+- **How-to / claim test:** open on the payoff or big claim with a hard number by ~10s, then the question, then "i tested it" / roadmap. Say "you can now ..." only when it is genuinely new. Check first.
+- **Model / benchmark test:** `<lab> just dropped a model that can apparently <beat X> at <Y>` ("deepseek just dropped a model that can apparently beat claude opus at coding"), then the model name, open weights or licence, and the price. Then "people have already used it to do some really cool things", the accusation ("but a lot of people have accused it of benchmaxing / so I ran a bunch of tests"), and a teaser for the trick. No scoreboard results in the intro.
 - Flag a drawback early and promise it later ("which we'll come to later on in the video").
 
 ## 5. Context, transitions, interrupts
@@ -66,11 +91,13 @@ Paying off: first concrete proof or real result by ~2:30, clear verdict before t
 ## 6. Demo / hands-on testing
 - When the video is a product/tool test, run real side-by-side tests on his Mac and self-correct any misleading startup/headline numbers ("that's at startup, once the Firecrawl repo is open...").
 - When the video is an agent demo, test in Claude (Claude Code or desktop with the Firecrawl plugin) showing Alexandria beating model memory/web search on speed, tokens, or accuracy with real run numbers.
-- Never invent results or demos. Use `[results: ...]` cues and `[note: ...]` with the measured source. Leave out any demo that cannot be tested before recording.
+- Never invent results or demos. When a run is still pending and the video is not a results-first model test, use `[results: ...]` cues and `[note: ...]` with the measured source. Leave out any demo that cannot be tested before recording.
+- When an audited benchmark or web test already exists, lead with the scoreboard plus one sentence on why. Do not script a live prompt walkthrough with `[results: ...]` stubs.
+- A model comparison follows `model-video-test-suite`: at most 2-3 spoken test stories (setup, then scoreboard, then cost bars, then the honest twist), a `[riff]` with a `[show: ...]` grid for visual tests, and at least one "not as good as" beat from the data ("cheaper, not smarter"). Never say "beats" or "free" without the caveat.
 - Fake names and emails in anything on screen; blur real ones.
 
 ## 7. Topic and Firecrawl rules
-- AI news, tool tests, and agent workflows (X, Reddit, YouTube, HN) with real research and testing. Claude-first.
+- AI news, tool tests, and agent workflows (X, Reddit, YouTube, HN) with real research and testing. Claude-first. Model videos use `model-video-test-suite`.
 - Always say "Firecrawl Alexandria" on first mention, never just "Alexandria". Describe it as a library of data from many different providers (check `alexandria.firecrawl.dev/tools` for the live count; over 1,300 providers as of Dec 2026). Never call it "a library of ready-made skills".
 - Say Firecrawl "works inside" the agent (Claude, ChatGPT, Cursor), not a scraping API.
 - When referencing a project built with Alexandria in the outro, cite something Richard actually built (e.g. adfinder), not a made-up demo.
@@ -78,15 +105,28 @@ Paying off: first concrete proof or real result by ~2:30, clear verdict before t
 
 ## 8. Outro and CTA (last 20-25s)
 - Honest verdict, real Alexandria tie-in ("good data is what ai doesn't have"), real built example if relevant, then CTA: `firecrawl.dev/plugins` and code `firecrawl1k` for 1,000 extra credits (verify current credit offer if unsure). End with a closing thought or named next video.
+- Never drop the outro during a rewrite. `script.md` ends with Firecrawl Alexandria, `firecrawl1k`, and a next-video line. It does not end on a trailing `...`.
 
-## 9. Description opening (and packaging)
+## 9. Review packet
+Hand this over before recording:
+- A one-screen scoreboard.
+- A claims check: each spoken claim gets a green or amber tick, plus its source.
+- Must-say camera caveats.
+- Recording-day checks: peak versus off-peak price, and the live Alexandria provider count (`alexandria.firecrawl.dev/tools`).
+
+If Richard is actively editing `script.md`, write this packet and any line suggestions to `script.suggested.md`. Re-read and diff `script.md` before an edit so lines he typed stay put. On "ignore the typos", leave typos alone unless he asks for a typo-only pass, which never rewords.
+
+## 10. Description opening (and packaging)
 - Line 1-2: plain summary with search words (topic + what was tested). Line 2-3: `firecrawl.dev/plugins` plus code `firecrawl1k`. Then typed timestamps.
+- Reconcile the description with the final cut. A test that was dropped from the script is not listed.
 
-## 10. Checklist
-- [ ] `research.md` created first with creator background, primary sources, HN/X reaction, honest limits, and real Mac test numbers
-- [ ] title <= 50 chars, matches first 30s; THUMB line + description opening written
-- [ ] script spoken words 750-900 (~5:30-7:30 finished)
-- [ ] every spoken number backed by `research.md` with a `[note: ...]` source; no invented demos or results
-- [ ] personal disclaimer/tie-in included; honest limits + clear verdict included
-- [ ] "Firecrawl Alexandria" spoken on first mention, live provider count checked (1,300+ as of Dec 2026), code `firecrawl1k`
-- [ ] no em-dashes anywhere; saved at `~/client-videos/firecrawl/<slug>/script.md` with `research.md` beside it
+## 11. Mechanical final lint
+- [ ] `research.md`, `claims.md`, and `brief.md` are in the video folder (`brief.md` is the one-page sign-off when Richard is in the loop)
+- [ ] Model / benchmark videos: intro is at most 120 spoken words and states no results
+- [ ] Spoken words are 750-900 (aim ~850). `script.md` has no 2,000-word notes block
+- [ ] Singular and plural match the tests that survived the cut
+- [ ] Model videos include an honest "not as good as" beat from the data
+- [ ] First mention is "Firecrawl Alexandria", the live provider count was checked, the outro is present, and code `firecrawl1k` is there. The file does not end on a trailing `...`
+- [ ] Zero em-dashes. No hype words. No stale notes
+- [ ] Title is <= 50 characters. Its numbers come from audited runs, and a claim like "just beat Opus" still holds after the caveats. THUMB line is written
+- [ ] Every spoken number has a `[note: ...]` source. No invented demos or results. Saved at `~/client-videos/firecrawl/<slug>/script.md`
