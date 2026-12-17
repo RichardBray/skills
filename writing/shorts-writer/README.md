@@ -4,8 +4,17 @@ Write short video scripts for a developer-focused tech shorts channel.
 
 ## Installation
 
+Install `richard-script-style` alongside this skill. For a Short about an AI model or a model comparison, also install `model-video-test-suite`.
+
 ```sh
 npx skills add https://github.com/RichardBray/skills --skill shorts-writer
+npx skills add https://github.com/RichardBray/skills --skill richard-script-style
+```
+
+Model Shorts also need:
+
+```sh
+npx skills add https://github.com/RichardBray/skills --skill model-video-test-suite
 ```
 
 ## Usage

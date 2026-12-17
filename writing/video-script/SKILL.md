@@ -17,11 +17,29 @@ VIDEOS_DIR=~/client-videos/firecrawl
 
 Bare paths below (`data/...`, `references/what-performs.md`, `scripts/...`) are relative to `$REPO`. `$SKILL/references/lessons.md` is this skill's own file.
 
+Install `richard-script-style` alongside this skill. For a video about an AI model or a model comparison, also install `model-video-test-suite` and finish its automatic runs before drafting.
+
+```sh
+npx skills add https://github.com/RichardBray/skills --skill video-script
+npx skills add https://github.com/RichardBray/skills --skill richard-script-style
+```
+
+## Voice fallback
+
+If `richard-script-style` is not installed, still write like this:
+- Lowercase.
+- One spoken phrase per line, with a blank line between lines.
+- Cues on their own line: `[show: ...]`, `[riff]`, `[note: ...]`.
+- No em-dashes. No hype words.
+- Say "Firecrawl Alexandria" on the first mention.
+- Long videos end with code `firecrawl1k`.
+
 ## Before writing
 
 Read these first, every time:
 - `$SKILL/references/lessons.md`: what the user has corrected and approved in past scripts (how to propose edits, hooks, structure of build videos, voice, Notes). These override the general guidance below where they conflict.
-- The `richard-script-style` skill, for the current voice, section shapes, and the Dec 15-16 length and CTA rules. Length, research, and the outro in this file match that skill.
+- The `richard-script-style` skill, for the current voice, section shapes, and the Dec 15-17 length and CTA rules. Length, research, and the outro in this file match that skill.
+- For an AI model or a model comparison, the `model-video-test-suite` skill. Its bench outputs exist before the draft.
 - `references/what-performs.md`: the pitch signals and the **script rules** (hook in lines 1 and 2, no recap opener, worked demos or a live build in the middle). That file may still say 4 to 6 minutes. The length target here is 750-900 spoken words (about 5 to 7 minutes once he riffs).
 - `data/script-retention.md`: which real openings held viewers and which lost them, with the numbers.
 - The three most recent `script.md` files in `$VIDEOS_DIR` (`ls -t`), for the user's structure and voice.

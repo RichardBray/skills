@@ -7,6 +7,17 @@ description: >-
 ---
 Before writing, read all files in the `references/` directory inside this skill to absorb the tone, rhythm, and structure of existing scripts, and also read `richard-script-style`.
 
+Install `richard-script-style` alongside this skill. For a Short about an AI model or a model comparison, also install `model-video-test-suite`.
+
+## Voice fallback
+If `richard-script-style` is not installed, still write like this:
+- Lowercase.
+- One spoken phrase per line, with a blank line between lines.
+- Cues on their own line: `[show: ...]`, `[riff]`, `[note: ...]`.
+- No em-dashes. No hype words.
+- Say "Firecrawl Alexandria" on the first mention.
+- Long videos end with code `firecrawl1k`.
+
 ## Research first
 - Verify every fact, command, and claim before writing. Pull real demo numbers or live data rather than guessing or summarizing a README.
 - For Firecrawl Shorts, ground the angle in real search/citation data or proven viral hook patterns (e.g. Virlo's viral-hooks library), and stick to the two approved formats: "Top list of X" or "How to do X / How to use X".
@@ -16,6 +27,7 @@ Before writing, read all files in the `references/` directory inside this skill 
   1. **Direct imperative / viral hook (preferred for how-to fixes):** `"stop pasting reddit links into claude"` -> `"do this instead"`, or `"don't do X if you want [result]"`.
   2. **Angus-style curiosity open (for stealable workflows / playbooks):** `"apparently anybody can just ..."`, `"so apparently ..."`, `"it turns out ..."`, `"anybody can reverse engineer ..."`.
   3. **Plain-language assumption-buster:** `"everyone thinks using ai to scrape content from the web costs loads of money"` -> flip it plainly.
+  4. **Audited number-versus-number (model tests only):** one checked number against another. No scoreboard dump in the hook.
 - Plain, non-jargon wording: say `"scrape entire websites"` rather than `"scrape, crawl and map entire websites"`.
 - One idea per line, short and punchy, lowercase throughout, no punctuation at the end of lines, no em-dashes anywhere.
 - Name the tool or product mid-script, not in the opening line.
