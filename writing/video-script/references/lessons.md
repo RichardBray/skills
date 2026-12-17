@@ -8,6 +8,8 @@ What the user has corrected or approved while writing scripts. Read this before 
 - **A line that is just "..." is a gap for you to fill**, not a pause. The user leaves "another company..." or "so..." where they want a line written. Fill it with something concrete (a real company, a real number) and change the `[show ...]` cue next to it if it no longer matches. [adfinder]
 - **Ask once, then commit to an angle.** When offering intro options, give two or three short ones (A, B, C) and let the user pick or merge them. Then write the rest of the script in the picked style without asking again. [adfinder]
 - **Say how long the script runs and what to cut first** whenever it goes over 6 minutes, naming the section to drop. [adfinder]
+- **When the user marks a line as theirs ("don't change the intro up to this line"), keep everything up to it word for word** and edit only what comes after. Leave their placeholders ("about x percent cheaper") alone and offer to fill them separately. [deepseek-flash-claude-code]
+- **If a result needs a long explanation, the user would rather cut it from the video.** Opus + Firecrawl local was the most accurate and fastest setup but cost 4x more for a reason that took a paragraph to explain, so it went. Keep cut results in Notes with the reason, in case a viewer asks. [deepseek-flash-claude-code]
 
 ## Hooks and intros
 
@@ -20,6 +22,8 @@ What the user has corrected or approved while writing scripts. Read this before 
 - **Lead with the biggest known number even if it's old news, then say it's not new and pivot to what is.** The user picked "anthropic cut over 80% of claude code's system prompt" over "anthropic just tested what happens when you load claude up with rules", then "now deleting rules isn't new / but this time anthropic have the figures to back it up". [anthropic-delete-rules]
 - **Don't make a known practice the "but wait" question.** "does deleting rules actually help?" was rejected because people already know it does. Ask the practical next question instead ("so which rules should you actually delete"). [anthropic-delete-rules]
 - **For research or blog-post videos, the intro promises "the N things from their research everyone should use" and that I ran each one for real.** Then the honest surprise result is teased ("one result really surprised me") and paid off in the Outro. [anthropic-delete-rules]
+- **Keep intros to about 10 spoken lines:** the hook (3-5 lines), then "but wait, [the doubt a viewer would have]", then "well i'm going to go through [A] / then [B] / and [C]", where A, B and C are the sections that follow. Results, scoreboards and cost bars belong in the body, not the intro. I wrote a 40-line intro with all of round 1's results in it and the user asked for it much shorter, matching microsoft-freehand, rscode-10k-rewrite and best-open-source-scraping-libraries. [deepseek-flash-claude-code]
+- **For "is the new model as good as it claims" videos, the "but wait" is the hype question:** "a model this cheap beating opus sounds too good to be true / so is it actually as good as opus, or just good at benchmarks". Pay it off near the end of the tests with a short "so is it benchmaxxed" verdict built on the video's own fresh tests. [deepseek-flash-claude-code]
 
 ## Exp
 
@@ -31,6 +35,8 @@ What the user has corrected or approved while writing scripts. Read this before 
 - **Name the real Alexandria skill on each step.** Read the skill file first. If none fits, say so and name the closest, including the part it does not cover. Don't leave a step as "the maps provider" when a skill exists, and don't pretend a US skill checked Companies House. [claude-small-business]
 - **When the user says the script is fluffy, cut the asides.** Keep the step, the skill, the limit, and the result. Usage stats and provider counts can sit in Sources until they're needed on camera. [claude-small-business]
 - **A site prompt names the real build path.** Higgsfield: stills before the builder, behaviour rather than a section list, `--type website --template scroll-scrub`. Firecrawl: `scrape --format branding,images` plus a full-page screenshot. Alexandria has no design-system skill, so the prompt says the facts come from the skills already run and forbids invented specs. [claude-small-business]
+- **Exp can open with the question the intro promised** ("but first, how was deepseek able to improve so much in such a short amount of time"), then name the product in the next line and answer in numbered beats ("first, the design / second, ... / third, the hardware"). [deepseek-flash-claude-code]
+- **Technical detail only where it explains something the viewer cares about**, like the price or a headline claim (active parameters and KV cache for "why so cheap", the chips for the Nvidia angle). Leave the rest of the architecture out, and say in the note which lines to cut first if it runs long. [deepseek-flash-claude-code]
 
 ## Structure of build videos
 
@@ -44,6 +50,8 @@ What the user has corrected or approved while writing scripts. Read this before 
 - **Key-things videos: 3 key things, each with the source's number then my own run as proof.** Only pick things a real run proves; the rest go in one quick line in Exp with the source's numbers, and "run it yourself and test before and after" closes the Outro instead of being a 4th point. [anthropic-delete-rules]
 - **The Outro can widen the idea instead of recapping it:** "swap those providers out and it's a different app", with three or four categories from the provider catalogue. [adfinder]
 - **Tutorial code is for reading:** clear names over comments, explicit steps over clever ones, and each branch only adds to the last. Longer code is fine, but update any line count the script quotes. [adfinder]
+
+- **Benchmark and comparison videos: Intro, Exp, Tests, Demo, Outro.** Tests run from the first, easiest round to the hardest, then any tool comparison, then the verdict. Put every result in one table in Notes ("All test results") so nothing on camera lacks a source. Scope every claim to what was tested: "on this bug", "the cheapest setup i tested, on this task". [deepseek-flash-claude-code]
 
 ## Voice
 

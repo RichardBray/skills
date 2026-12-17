@@ -36,7 +36,9 @@ Create `$VIDEOS_DIR/<short-slug>/script.md`, or edit the existing one, in this s
   - The first two spoken lines carry the hook: the viewer's problem, or a specific surprising fact with a real number.
   - If the user wants a particular first line (for example "this is X"), keep it and put the hard number in the very next line.
   - Never open by recapping news ("X was just released", "topping the benchmarks", "people are sharing demos", "the official X is now available").
-- **`## Exp`:** the explanation, kept short. Its first line names the product.
+- **`## Intro`** stays around 10 spoken lines: hook, "but wait, [doubt]", "well i'm going to go through [the sections that follow]". Results go in the body.
+- **`## Exp`:** the explanation, kept short. Its first line names the product, or asks the question the intro promised and names the product in the next line.
+- **`## Tests`** (benchmark or comparison videos): the rounds from easiest to hardest, then the verdict, with every result also in a Notes table.
 - **`## Build your own`** (build videos only): one numbered step per tutorial branch, written from the real code.
 - **`## Demo`:** worked demos as numbered `### 1.`, `### 2.` subsections, or one live build. Leave results as placeholders like `[results]`; never invent them.
   - Every demo must be something the user can run: a live site, a repo or branch, or an exact prompt in a named tool. Before writing one, find it (`$VIDEOS_DIR/<slug>/demo`, a tutorial repo, a deployed URL) or ask the user what they'll show. If it doesn't exist yet, say so and offer to build it rather than scripting around it.
