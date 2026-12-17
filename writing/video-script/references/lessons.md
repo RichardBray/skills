@@ -7,7 +7,7 @@ What the user has corrected or approved while writing scripts. Read this before 
 - **Show line edits as before and after, then wait.** For any change to lines already in the script, quote the current lines and the replacement, grouped by section, and apply them only after the user says yes. A blanket "looks good, update it" covers everything shown so far. [adfinder]
 - **A line that is just "..." is a gap for you to fill**, not a pause. The user leaves "another company..." or "so..." where they want a line written. Fill it with something concrete (a real company, a real number) and change the `[show ...]` cue next to it if it no longer matches. [adfinder]
 - **Ask once, then commit to an angle.** When offering intro options, give two or three short ones (A, B, C) and let the user pick or merge them. Then write the rest of the script in the picked style without asking again. [adfinder]
-- **Say how long the script runs and what to cut first** whenever it goes over 6 minutes, naming the section to drop. [adfinder]
+- **Say how long the script runs and what to cut first** when spoken words go over ~900, naming the section to drop. Target 750-900 spoken words (about 5:30-7:30 once he riffs). The older ~450-word cap is retired, and a script is not cut just because it passes 6 minutes. RSCode shipped at about 887 spoken words and 7:21. [adfinder, rscode]
 
 ## Hooks and intros
 
@@ -20,6 +20,8 @@ What the user has corrected or approved while writing scripts. Read this before 
 - **Lead with the biggest known number even if it's old news, then say it's not new and pivot to what is.** The user picked "anthropic cut over 80% of claude code's system prompt" over "anthropic just tested what happens when you load claude up with rules", then "now deleting rules isn't new / but this time anthropic have the figures to back it up". [anthropic-delete-rules]
 - **Don't make a known practice the "but wait" question.** "does deleting rules actually help?" was rejected because people already know it does. Ask the practical next question instead ("so which rules should you actually delete"). [anthropic-delete-rules]
 - **For research or blog-post videos, the intro promises "the N things from their research everyone should use" and that I ran each one for real.** Then the honest surprise result is teased ("one result really surprised me") and paid off in the Outro. [anthropic-delete-rules]
+- **News and hands-on tests open on a punchy opinion or story, not a release recap.** "vibe coding is getting a bit out of hand / because someone has rebuilt the whole of vs code / in rust", then a short personal tangent and the side-by-side roadmap. [rscode]
+- **A true first-person disclaimer belongs in the open or the setup.** "full disclaimer I'm not a vscode user / I mainly use nvim". [rscode]
 
 ## Exp
 
@@ -45,9 +47,16 @@ What the user has corrected or approved while writing scripts. Read this before 
 - **The Outro can widen the idea instead of recapping it:** "swap those providers out and it's a different app", with three or four categories from the provider catalogue. [adfinder]
 - **Tutorial code is for reading:** clear names over comments, explicit steps over clever ones, and each branch only adds to the last. Longer code is fine, but update any line count the script quotes. [adfinder]
 
+## Hands-on tests and news reviews
+
+- **Save `research.md` before the draft.** Cover who built it and their other projects, the architecture, primary-source numbers, HN/X reaction, honest limits, and (for a tool test) real Mac benchmarks with the self-correction when a headline number misleads. Only speak numbers from that file. [rscode]
+- **Side-by-side testing corrects the headline.** Say the startup number, then the number once a real repo is open, when those differ. [rscode]
+- **Missing features get a plain verdict.** Name what is actually broken or missing, then say the verdict ("close, but not a replacement"). [rscode]
+- **The outro points at a tool he actually built.** adfinder, not an invented demo. Say `Firecrawl` for the scraper or search product, and `Firecrawl Alexandria` on the first mention of the data-provider library. Check `alexandria.firecrawl.dev/tools` live on the day of drafting and speak that tools-page count. Note any disagreeing index figure. Code is `firecrawl1k`. If the credit amount is unconfirmed, keep the code and mark the amount in a one-line note to recheck before recording. [rscode]
+
 ## Voice
 
-- **Punchy:** cut connecting phrases ("so...", "which is already really impressive", "let's go through exactly how I built it"). One idea per line, and lines short enough to say in one breath. [adfinder]
+- **Punchy:** cut connecting phrases ("so...", "which is already really impressive", "let's go through exactly how I built it"). One idea per line, and lines short enough to say in one breath. No em-dashes. [adfinder, rscode]
 - **Titles pitch the build when the video is a build** ("I Built My Own Ad Spy Tool With Firecrawl"), not the feature list. [adfinder]
 
 ## Notes section
@@ -63,5 +72,7 @@ What the user has corrected or approved while writing scripts. Read this before 
 - **"General Claude plugins" means connectors.** Most of the 727 Claude plugins are for Claude Code. What everyday users install is connectors (Drive, Gmail, Calendar, Canva, Notion). For a general audience, call them plugins on camera and explain in Notes. [top-3-claude-plugins]
 - **A Short that worked is the template: mirror it.** The user wanted the 3-plugin version shaped like the ChatGPT plugins Short (mNZNuZobSp0, 59.6k views): one-line hook, Firecrawl at #1 with named real providers, two everyday apps each with a caveat, then "comment fire" and "did i miss any?". Check older Shorts so the picks don't repeat (claude-connectors already used Gmail, Slack and Notion). [top-3-claude-plugins]
 - **Prefer well-known names over niche workflow tools in list Shorts.** The user swapped Ralph Loop for GitHub. [best-claude-plugins-2026]
-- **Only name Alexandria providers from the public providers page** (alexandria.firecrawl.dev/providers, 502 on dec 9 2026), and quote that count, not the internal catalogue (1,080). The user rejected Zillow and Amazon as "not official". Neither is on the public page. [top-3-claude-plugins]
+- **Only name Alexandria providers that are on the public tools page** (`alexandria.firecrawl.dev/tools`). Speak the live tools-page count from that day, and note any disagreeing index figure. Say `Firecrawl Alexandria` on the first mention of the data-provider library. The user rejected Zillow and Amazon as "not official" when they were not on the public page. [top-3-claude-plugins, rscode]
 - **Don't reuse picks from an earlier video just because it worked.** The user caught Canva carried over from the ChatGPT Short. Take new picks from the live ranking instead. [top-3-claude-plugins]
+- **How-to Shorts can open on a direct imperative.** "stop pasting reddit links into claude", then "do this instead". [reddit-short]
+- **Assumption-buster Shorts stay in plain language.** "everyone thinks using ai to scrape content from the web costs loads of money", not a jargon stack like "scrape, crawl and map". [firecrawl-local-short]
