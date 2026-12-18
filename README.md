@@ -29,8 +29,9 @@ Skills sit in category folders; `scripts/link.sh` links each one flat into `~/.c
 | 2D pop motion graphics | `/motion-2d-pop` | Flat colourful 2D UI graphics: starfield and paper backdrops, a pixel mascot with light beams, tile grids, toggles, typing chat boxes, highlighter sweeps, ransom letters (`motion-graphics/`) |
 | Avatar Short (Beacon) | `/avatar-short-beacon` | A "top N" list Short presented by a HeyGen photo avatar lip-synced to recorded narration: eye-contact render settings, avatar only when needed, full-page graphics and real website scrolls, layered-text intro with a cut-out avatar, house grade, music, SFX, 1.2x export |
 | Pylon Reaction (Beacon) | `/pylon-reaction-beacon` | A ping.with.me-style reaction Short: Pylon the traffic cone tests a creator's reel claim, replicates the steps on screen, blurs real names and emails, reacts with full-screen gags and scores it out of 5 |
-| Title Score | `/title-score` | Score a YouTube title 0-100 with a vidIQ-style heuristic breakdown |
-| Title Research | `/title-research` | Mine real top-performing YouTube titles for a topic, then generate and rank candidates |
+| Title Score | `/title-score` | Score a long-form YouTube title 0-100 with a vidIQ-style heuristic. Not a Shorts ranker |
+| Title Research | `/title-research` | Mine real YouTube titles with Firecrawl Alexandria, drop off-topic results, then generate and rank candidates |
+| Scripted Titles | `/script-to-titles` | Ranked YouTube titles and a paste-ready description from a finished script, checked against live search and the channel's own videos |
 | Video Script | `/video-script` | Write and check a YouTube script from the channel's retention data and the lessons from past scripts (needs the firecrawl-data repo) |
 | Video to Article | `/video-to-article` | Turn a video into a search-first article with quotable answers, tables, FAQs and screenshots from the video |
 
