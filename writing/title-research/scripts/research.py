@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Research top-performing YouTube titles for a topic using the Firecrawl CLI.
 
+Fallback for title-research and script-to-titles. Prefer Firecrawl Alexandria
+(`youtube-com` / `videos/search_videos` via alexandria_library_read) when it
+is available: this scrape often fails, and view-ranked results still need an
+off-topic filter. See title-research/SKILL.md.
+
 Strategy:
 1. Scrape YouTube search results for the query (optionally filtered by view count).
 2. Interact with the rendered page to extract title | channel | views.

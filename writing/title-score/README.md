@@ -53,8 +53,12 @@ querying vidIQ, error was **7.3 points / 9.9% relative**.
 
 It does not match vidIQ to within 5%, and the learning curve is flat enough
 (5.74 at n=100 -> 5.21 at n=348) that more labeled data will not get it there.
-Use it to **rank** title variants, which it does well: 75.8% accurate on
-same-topic pairs against a 50% coin flip.
+Use it to **rank** long-form title variants, which it does well: 75.8% accurate
+on same-topic pairs against a 50% coin flip.
+
+The corpus is long-form only (`type="long"`), so do not rank Shorts with it.
+The length feature saturates at 90 characters and pushes long titles up, which
+is a reason not to treat a higher score as permission to ship a longer title.
 
 Call the vidIQ API when the absolute number matters. See **`RESEARCH.md`** for
 the full reverse-engineering writeup - what vidIQ does and does not publish,
