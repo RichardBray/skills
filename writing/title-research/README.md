@@ -2,10 +2,14 @@
 
 Generate YouTube titles by mining what actually performs, rather than guessing.
 
-Scrapes real high-view titles for a topic, extracts the patterns that keep
-showing up, applies them to your video, then ranks the candidates with the
-[`title-score`](../title-score) skill. Every suggestion is traceable to a real
-video, so the output is evidence-backed instead of invented.
+Looks up real YouTube titles with Firecrawl Alexandria (`youtube-com` search,
+YouTube trends, and a relevance filter that drops off-topic viral videos),
+extracts the patterns that keep showing up, applies them to your video, then
+ranks long-form candidates with the [`title-score`](../title-score) skill.
+`scripts/research.py` is the fallback when Alexandria is unavailable. Every
+suggestion is traceable to a real video, so the output is evidence-backed
+instead of invented. For a script's titles and description, use
+[`script-to-titles`](../script-to-titles).
 
 ## Installation
 
@@ -17,8 +21,8 @@ Install `title-score` alongside it - the ranking step calls its scorer.
 
 ## Prerequisites
 
-- `firecrawl` CLI, authenticated.
-- The `title-score` skill installed as a sibling directory.
+- Firecrawl MCP (`alexandria_library_search` and `alexandria_library_read`), or the `firecrawl` CLI. `scripts/research.py` is the fallback and needs the CLI.
+- The `title-score` skill installed as a sibling directory (long-form ranking only).
 
 ## Usage
 
@@ -39,16 +43,20 @@ Output is one line per video: `title | channel | views`.
 
 Five steps: **research -> extract patterns -> generate -> score -> report**.
 
-The research step scrapes YouTube search results sorted by view count and uses
-`firecrawl interact` to pull title / channel / views off the rendered page.
-YouTube scrapes fail often - dead job IDs, 401 consent pages - so it falls back
-to `firecrawl search site:youtube.com ...`, which returns titles but no view
-counts. When that happens the report says so rather than implying the numbers
-are real.
+The research step calls Firecrawl Alexandria for YouTube search results, then
+drops rows that do not share the tool, the task or the search phrase. View
+order alone pulls in unrelated viral videos. YouTube search phrasing comes
+from `firecrawl-trends` with `property: "youtube"`. When Alexandria is
+unavailable, `scripts/research.py` scrapes YouTube with `firecrawl interact`
+and falls back to `firecrawl search site:youtube.com ...`, which returns
+titles but no view counts. The report says so rather than implying the
+numbers are real.
 
-Candidates are generated across at least four distinct patterns, scored with
-`title-score`, tweaked once against their weakest sub-scores, and reported as a
-table ranked by score with each title's real-video inspiration beside it.
+Candidates are generated across at least four distinct patterns. Long-form
+titles are scored with `title-score`, tweaked once, and reported with
+character counts and a real-video inspiration. Shorts are only a top list or
+a how-to, and they are not ranked with `title-score` (that model is
+long-form only).
 
 ## Accuracy
 

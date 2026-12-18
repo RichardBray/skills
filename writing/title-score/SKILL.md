@@ -43,12 +43,19 @@ Ranked by what actually moved the real vidIQ score in minimal-pair testing:
   "for beginners" rather than punishing them.
 - **Avoid bare two-word titles**, and dry openers like "Understanding..." or
   "Introduction to...".
-- Aim for a real sentence rather than a noun phrase; length helps up to a point.
+- Aim for a real sentence rather than a noun phrase. Length is not a free
+  win: `len` saturates at 90 characters, so a longer title scores higher even
+  when a shorter one is the better click.
 
 ## Limits that change how you should answer
 
 - **Long-form only.** The corpus was built entirely with `type="long"`. Do not
-  trust this for Shorts.
+  trust this for Shorts, and do not let `script-to-titles` or `title-research`
+  rank a Short by this score.
+- **Length is rewarded up to 90 characters.** A 70-character title will often
+  beat a 50-character one on this number alone. On @Firecrawl_dev, titles of
+  50 characters or fewer had the higher CTR and the higher median views, so
+  `script-to-titles` keeps that cap and does not let this score override it.
 - **No channel context.** It approximates vidIQ's generic scorer, not the score
   for any specific channel.
 - **Ranking >> absolute.** True-holdout error is ~7 points / 9.9%. Never
